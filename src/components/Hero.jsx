@@ -309,7 +309,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <p className="label-mono mt-3 flex items-center justify-between text-ink/55">
+          <p className="label-mono mt-3 flex items-center justify-between text-ink/60">
             <span>{profile.first}</span>
             <span className="text-blood">2026</span>
           </p>
@@ -337,7 +337,7 @@ export default function Hero() {
             </span>
           </p>
 
-          <p className="label-mono flex items-center gap-3 text-ink/55">
+          <p className="label-mono flex items-center gap-3 text-ink/60">
             <Spider size={14} withDragline className="text-blood/70" />
             <span>{profile.location}</span>
           </p>
@@ -367,10 +367,10 @@ export default function Hero() {
         <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <p className="hero-sub hero-anim invisible max-w-md text-[0.95rem] leading-relaxed text-graphite sm:text-base">
             <span className="font-semibold text-ink">{profile.role}</span>{" "}
-            <span className="text-ink/45">({profile.stack}).</span>{" "}
+            <span className="text-ink/60">({profile.stack}).</span>{" "}
             {profile.tagline}
           </p>
-          <p className="hero-sub hero-anim label-mono invisible text-ink/45">
+          <p className="hero-sub hero-anim label-mono invisible text-ink/60">
             B.Tech CSE 2027 &middot; Graphic Era Hill University
           </p>
         </div>
@@ -440,7 +440,7 @@ export default function Hero() {
 
       {/* ---------------- scroll cue ---------------- */}
       <div className="hero-meta hero-anim invisible pointer-events-none absolute bottom-10 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex">
-        <span className="label-mono text-ink/40">Scroll</span>
+        <span className="label-mono text-ink/60">Scroll</span>
         <span className="relative block h-14 w-px bg-ink/20">
           <span className="hero-scroll-dot absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 rounded-full bg-blood" />
         </span>

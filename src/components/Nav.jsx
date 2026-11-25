@@ -291,7 +291,7 @@ export default function Nav() {
           </ul>
 
           <div className="flex flex-col gap-3 border-t border-paper/15 pt-6">
-            <p className="label-mono text-paper/40">
+            <p className="label-mono text-paper/65">
               {profile.first} {profile.last} &middot; {profile.role}
             </p>
             <div className="flex flex-wrap gap-3">

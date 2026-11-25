@@ -270,7 +270,7 @@ export default function About() {
                 />
               </svg>
 
-              <span className="label-mono absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap bg-bone px-3 text-ink/50">
+              <span className="label-mono absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap bg-bone px-3 text-ink/60">
                 Meerut &middot; India
               </span>
             </div>
@@ -310,7 +310,7 @@ export default function About() {
           <dl className="mt-11 flex flex-wrap gap-x-12 gap-y-6 border-y border-ash py-7">
             {about.stats.map((s) => (
               <div key={s.label} className="about-stat">
-                <dt className="label-mono mb-1.5 text-ink/45">{s.label}</dt>
+                <dt className="label-mono mb-1.5 text-ink/60">{s.label}</dt>
                 <dd className="display-tight text-[2.1rem] leading-none">
                   {s.value}
                 </dd>

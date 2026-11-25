@@ -134,7 +134,7 @@ export default function PlaydexCase() {
                   <dd className="display-tight text-[2.6rem] tabular-nums md:text-[3.2rem]">
                     {fact.value}
                   </dd>
-                  <dt className="label-mono mt-3 text-ink/45">{fact.label}</dt>
+                  <dt className="label-mono mt-3 text-ink/60">{fact.label}</dt>
                 </div>
               ))}
             </dl>
@@ -260,7 +260,7 @@ ipcMain.handle('launch', (e, id) => {
 
               <aside className="md:col-span-5">
                 <div className="border-l-2 border-blood bg-bone p-6">
-                  <p className="label-mono mb-4 text-ink/45">
+                  <p className="label-mono mb-4 text-ink/60">
                     A key called __proto__
                   </p>
                   <p className="text-[0.92rem] leading-[1.75] text-graphite">
@@ -281,7 +281,7 @@ ipcMain.handle('launch', (e, id) => {
                 </div>
 
                 <div className="mt-6 border-l-2 border-ink/20 bg-bone p-6">
-                  <p className="label-mono mb-4 text-ink/45">
+                  <p className="label-mono mb-4 text-ink/60">
                     Let the store uninstall
                   </p>
                   <p className="text-[0.92rem] leading-[1.75] text-graphite">
@@ -296,7 +296,7 @@ ipcMain.handle('launch', (e, id) => {
                 </div>
 
                 <div className="mt-6 border-l-2 border-ink/20 bg-bone p-6">
-                  <p className="label-mono mb-4 text-ink/45">The page itself</p>
+                  <p className="label-mono mb-4 text-ink/60">The page itself</p>
                   <p className="text-[0.92rem] leading-[1.75] text-graphite">
                     The page is sandboxed and context-isolated, with no Node. Served from{" "}
                     <span className="font-mono text-[0.9em] text-ink">

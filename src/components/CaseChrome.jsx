@@ -43,7 +43,7 @@ export function CaseHeader() {
           <div className="flex items-center gap-4">
             <a
               href="/#work"
-              className="label-mono group flex items-center gap-2 py-2 text-ink/55 transition-colors hover:text-ink"
+              className="label-mono group flex items-center gap-2 py-2 text-ink/60 transition-colors hover:text-ink"
             >
               <span className="transition-transform duration-500 ease-web group-hover:-translate-x-1">
                 &larr;
@@ -69,7 +69,7 @@ export function CaseFooter({ repo, live, liveLabel = "Live app", children }) {
       <div className="mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-20">
         <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="label-mono text-paper/45">Source</p>
+            <p className="label-mono text-paper/65">Source</p>
             <p className="display-tight mt-4 text-[clamp(1.8rem,5vw,3rem)]">
               Read the code
             </p>
@@ -111,7 +111,7 @@ export function CaseFooter({ repo, live, liveLabel = "Live app", children }) {
           </div>
         </div>
 
-        <p className="mt-14 border-t border-paper/15 pt-6 font-mono text-[0.72rem] leading-relaxed text-paper/45">
+        <p className="mt-14 border-t border-paper/15 pt-6 font-mono text-[0.72rem] leading-relaxed text-paper/65">
           {children}
         </p>
 

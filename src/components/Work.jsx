@@ -201,7 +201,7 @@ export default function Work() {
                 />
 
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center md:gap-8">
-                  <span className="work-meta-item label-mono text-ink/40 transition-colors duration-500 group-hover:text-blood-soft">
+                  <span className="work-meta-item label-mono text-ink/60 transition-colors duration-500 group-hover:text-blood-soft">
                     {project.index}
                   </span>
 
@@ -214,7 +214,7 @@ export default function Work() {
                   </p>
 
                   <span className="work-meta-item flex items-center gap-4">
-                    <span className="label-mono hidden text-ink/40 transition-colors duration-500 group-hover:text-paper/60 lg:inline">
+                    <span className="label-mono hidden text-ink/60 transition-colors duration-500 group-hover:text-paper/60 lg:inline">
                       {project.year}
                     </span>
                     <span
@@ -240,7 +240,7 @@ export default function Work() {
                     {project.stack.map((tech) => (
                       <li
                         key={tech}
-                        className="label-mono text-ink/45 transition-colors duration-500 group-hover:text-paper/55"
+                        className="label-mono text-ink/60 transition-colors duration-500 group-hover:text-paper/55"
                       >
                         {tech}
                       </li>
@@ -314,19 +314,19 @@ export default function Work() {
 
         {/* ---------------- more ---------------- */}
         <div className="mt-16">
-          <p className="label-mono mb-5 text-ink/45">More projects</p>
+          <p className="label-mono mb-5 text-ink/60">More projects</p>
           <ul className="border-t border-ash">
             {more.map((project) => (
               <li
                 key={project.id}
                 className="group relative flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-ash py-4 transition-colors duration-300 hover:bg-bone"
               >
-                <span className="label-mono w-8 text-ink/40">{project.index}</span>
+                <span className="label-mono w-8 text-ink/60">{project.index}</span>
                 <span className="font-display text-[1.15rem] font-semibold transition-colors duration-300 group-hover:text-blood">
                   {project.name}
                 </span>
-                <span className="label-mono text-ink/45">{project.kicker}</span>
-                <span className="label-mono ml-auto hidden text-ink/40 md:inline">
+                <span className="label-mono text-ink/60">{project.kicker}</span>
+                <span className="label-mono ml-auto hidden text-ink/60 md:inline">
                   {project.stack.slice(0, 3).join(" · ")}
                 </span>
                 {/* Same whole-row target as the featured rows. */}
@@ -358,7 +358,7 @@ export default function Work() {
             </span>
             <span className="absolute inset-0 -translate-x-full bg-blood transition-transform duration-500 ease-web group-hover:translate-x-0" />
           </a>
-          <p className="label-mono text-ink/40">github.com/Divyansh3105</p>
+          <p className="label-mono text-ink/60">github.com/Divyansh3105</p>
         </div>
       </div>
 

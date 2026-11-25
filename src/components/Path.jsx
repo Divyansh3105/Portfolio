@@ -124,7 +124,7 @@ export default function Path() {
             <Spider size={16} withDragline />
             <span>Path</span>
             <span className="h-px w-14 bg-blood/35" />
-            <span className="text-ink/45">03</span>
+            <span className="text-ink/60">03</span>
           </p>
           <h2 className="path-title display-tight text-[clamp(2.6rem,8vw,7rem)]">
             Where I&apos;ve
@@ -168,7 +168,7 @@ export default function Path() {
                   <h3 className="path-fade display-tight text-[clamp(1.6rem,3.4vw,2.4rem)]">
                     {item.org}
                   </h3>
-                  <p className="path-fade label-mono mt-3 text-ink/45">
+                  <p className="path-fade label-mono mt-3 text-ink/60">
                     {item.place}
                   </p>
                 </div>
@@ -213,7 +213,7 @@ export default function Path() {
 
         {/* ---------------- certifications ---------------- */}
         <div className="path-certs mt-20 border-t border-ash pt-10">
-          <p className="label-mono mb-6 text-ink/45">Courses</p>
+          <p className="label-mono mb-6 text-ink/60">Courses</p>
           <ul className="grid grid-cols-1 gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
             {certifications.map((cert) => (
               <li key={cert.name} className="path-cert flex items-start gap-3">
@@ -222,7 +222,7 @@ export default function Path() {
                   <span className="block text-[0.92rem] leading-snug text-ink/85">
                     {cert.name}
                   </span>
-                  <span className="label-mono mt-1.5 block text-ink/45">
+                  <span className="label-mono mt-1.5 block text-ink/60">
                     {cert.issuer} &middot; {cert.year}
                   </span>
                 </span>

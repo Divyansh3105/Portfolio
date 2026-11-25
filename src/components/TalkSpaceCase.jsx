@@ -101,7 +101,7 @@ export default function TalkSpaceCase() {
                   <dd className="display-tight text-[2.6rem] tabular-nums md:text-[3.2rem]">
                     {fact.value}
                   </dd>
-                  <dt className="label-mono mt-3 text-ink/45">{fact.label}</dt>
+                  <dt className="label-mono mt-3 text-ink/60">{fact.label}</dt>
                 </div>
               ))}
             </dl>
@@ -396,7 +396,7 @@ export const generateStreamToken = (userId) =>
 
               <aside className="md:col-span-5">
                 <div className="border-l-2 border-blood bg-paper p-6">
-                  <p className="label-mono mb-4 text-ink/45">
+                  <p className="label-mono mb-4 text-ink/60">
                     The index that needs a flag
                   </p>
                   <p className="text-[0.92rem] leading-[1.75] text-graphite">

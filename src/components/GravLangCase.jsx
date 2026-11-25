@@ -124,7 +124,7 @@ export default function CaseStudy() {
                   <dd className="display-tight text-[2.6rem] tabular-nums md:text-[3.2rem]">
                     {fact.value}
                   </dd>
-                  <dt className="label-mono mt-3 text-ink/45">{fact.label}</dt>
+                  <dt className="label-mono mt-3 text-ink/60">{fact.label}</dt>
                 </div>
               ))}
             </dl>
@@ -185,7 +185,7 @@ export default function CaseStudy() {
                           key={`${type}-${idx}`}
                           className="border border-ink/15 bg-paper px-2.5 py-1.5"
                         >
-                          <span className="block font-mono text-[0.58rem] tracking-[0.14em] text-ink/40">
+                          <span className="block font-mono text-[0.58rem] tracking-[0.14em] text-ink/60">
                             {type}
                           </span>
                           <span
@@ -201,7 +201,7 @@ export default function CaseStudy() {
                   {/* stage 03 — precedence chain + AST */}
                   {stage.n === "03" && (
                     <>
-                      <p className="mt-5 overflow-x-auto font-mono text-[0.74rem] leading-relaxed text-ink/55">
+                      <p className="mt-5 overflow-x-auto font-mono text-[0.74rem] leading-relaxed text-ink/60">
                         or → and → not → comparison → add/sub → mul/div → power → unary →
                         postfix → atom
                       </p>
@@ -376,7 +376,7 @@ except Exception as e:
 
               <aside className="md:col-span-5">
                 <div className="border-l-2 border-blood bg-paper p-6">
-                  <p className="label-mono mb-4 text-ink/45">Same hook, second use</p>
+                  <p className="label-mono mb-4 text-ink/60">Same hook, second use</p>
                   <p className="text-[0.92rem] leading-[1.75] text-graphite">
                     The step callback also feeds a{" "}
                     <span className="text-ink">compiler stages window</span> that shows the

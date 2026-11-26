@@ -179,7 +179,7 @@ export default function Nav() {
             </span>
           </a>
 
-          <nav className="hidden items-center gap-9 md:flex">
+          <nav className="hidden items-center gap-9 lg:flex">
             {nav.map((item) => {
               const current = active === item.id;
               return (
@@ -251,7 +251,7 @@ export default function Nav() {
                 sound.click();
                 setOpen((v) => !v);
               }}
-              className="nav-item flex h-9 w-9 flex-col items-center justify-center gap-1.25 text-paper md:hidden"
+              className="nav-item flex h-9 w-9 flex-col items-center justify-center gap-1.25 text-paper lg:hidden"
             >
               <span
                 className={`h-px w-6 bg-current transition-transform duration-400 ease-web ${open ? "translate-y-0.75 rotate-45" : ""}`}
@@ -273,7 +273,7 @@ export default function Nav() {
           aria-modal="true"
           aria-label="Menu"
           tabIndex={-1}
-          className="fixed inset-0 z-60 flex flex-col justify-between bg-ink px-6 pb-10 pt-28 outline-none md:hidden"
+          className="fixed inset-0 z-60 flex flex-col justify-between bg-ink px-6 pb-10 pt-28 outline-none lg:hidden"
         >
           <ul className="flex flex-col gap-1">
             {nav.map((item, i) => (
@@ -281,7 +281,7 @@ export default function Nav() {
                 <a
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="display-tight flex items-baseline gap-4 py-3 text-[13vw] text-paper"
+                  className="display-tight flex items-baseline gap-4 py-3 text-[min(13vw,4.5rem)] text-paper"
                 >
                   <span className="label-mono text-blood-soft">0{i + 1}</span>
                   {item.label}

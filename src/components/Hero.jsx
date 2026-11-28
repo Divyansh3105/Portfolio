@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { gsap, hasFinePointer, prefersReducedMotion } from "../lib/gsap";
-import { profile } from "../data/site";
+import { builtYear, profile } from "../data/site";
 import portrait from "../assets/portrait.webp";
 import { Spider, WebCorner, WebDrape, WebOrb } from "./WebDecor";
 import WebMesh from "./WebMesh";
@@ -311,7 +311,7 @@ export default function Hero() {
 
           <p className="label-mono mt-3 flex items-center justify-between text-ink/60">
             <span>{profile.first}</span>
-            <span className="text-blood">2026</span>
+            <span className="text-blood">{builtYear}</span>
           </p>
         </div>
       </div>

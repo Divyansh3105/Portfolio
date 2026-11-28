@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, prefersReducedMotion } from "../lib/gsap";
 import { sound } from "../lib/sound";
-import { profile } from "../data/site";
+import { builtYear, profile } from "../data/site";
 import {
   CheckIcon,
   CopyIcon,
@@ -238,8 +238,8 @@ export default function Contact() {
         </div>
 
         <div className="mt-20 flex flex-col gap-4 border-t border-paper/12 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="contact-foot label-mono text-paper/40">
-            &copy; {new Date().getFullYear()} {profile.first} {profile.last}
+          <p className="contact-foot label-mono text-paper/65">
+            &copy; {builtYear} {profile.first} {profile.last}
           </p>
           <p className="contact-foot label-mono text-paper/65">
             {profile.location}

@@ -49,6 +49,12 @@ export const profile = {
 };
 
 export const about = {
+/* The year the site was built, in UTC. The © lines and the hero caption read
+   this instead of `new Date()` at render time, which put the visitor's
+   current year into the client render and the build's into the prerendered
+   HTML: every page hydrated with a text mismatch from each 1 January. */
+export const builtYear = new Date(__BUILT_AT__).getUTCFullYear();
+
   heading: ["Interface to", "infrastructure,", "end to end."],
   paragraphs: [
     "I build full-stack products from the interface down to the backend, and I go looking for the engineering problems no tutorial covers. When I wanted to understand how languages work, I didn't read about it. I wrote GravLang, an interpreted language in Python with its own lexer, parser, AST and tree-walking interpreter.",

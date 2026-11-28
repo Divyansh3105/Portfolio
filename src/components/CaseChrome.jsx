@@ -1,4 +1,4 @@
-import { profile } from "../data/site";
+import { builtYear, profile } from "../data/site";
 import { ArrowUpRight, ExternalLink } from "./Icons";
 import ThemeToggle from "./ThemeToggle";
 import "../lib/loader";
@@ -115,8 +115,8 @@ export function CaseFooter({ repo, live, liveLabel = "Live app", children }) {
           {children}
         </p>
 
-        <p className="mt-6 font-mono text-[0.72rem] text-paper/35">
-          &copy; {new Date().getFullYear()} {profile.first} {profile.last}
+        <p className="mt-6 font-mono text-[0.72rem] text-paper/65">
+          &copy; {builtYear} {profile.first} {profile.last}
         </p>
       </div>
     </section>

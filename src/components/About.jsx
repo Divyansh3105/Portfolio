@@ -246,6 +246,8 @@ export default function About() {
                 <img
                   src={portrait}
                   alt="Divyansh Garg"
+                  width="736"
+                  height="736"
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover grayscale contrast-110 transition-all duration-700 ease-web group-hover:scale-[1.04] group-hover:grayscale-0"

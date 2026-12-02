@@ -2,11 +2,20 @@ import { useEffect, useRef } from "react";
 import { gsap, hasFinePointer, prefersReducedMotion } from "../lib/gsap";
 import { builtYear, profile } from "../data/site";
 import portrait from "../assets/portrait.webp";
+import portrait320 from "../assets/portrait-320.webp";
+import portrait480 from "../assets/portrait-480.webp";
 import { Spider, WebCorner, WebDrape, WebOrb } from "./WebDecor";
 import WebMesh from "./WebMesh";
 import { sound } from "../lib/sound";
 import { ready } from "../lib/loader";
 import { FileIcon } from "./Icons";
+
+/* The plate is 136px wide on phones and 240px at most, so the 768px original
+   only earns its bytes on a 3x screen. Both stacked copies share these, so
+   the browser fetches one file for the pair. */
+const portraitSrcSet = `${portrait320} 320w, ${portrait480} 480w, ${portrait} 768w`;
+const portraitSizes =
+  "(min-width: 1280px) 240px, (min-width: 1024px) 208px, (min-width: 640px) 176px, 136px";
 
 /**
  * Full-bleed opening composition.
@@ -268,6 +277,8 @@ export default function Hero() {
             {/* Base print: drained of colour. */}
             <img
               src={portrait}
+              srcSet={portraitSrcSet}
+              sizes={portraitSizes}
               alt={`${profile.first} ${profile.last}`}
               width="768"
               height="962"
@@ -293,6 +304,8 @@ export default function Hero() {
             >
               <img
                 src={portrait}
+                srcSet={portraitSrcSet}
+                sizes={portraitSizes}
                 alt=""
                 width="768"
                 height="962"

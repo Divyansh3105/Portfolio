@@ -1,4 +1,5 @@
 import playdexImg from "../assets/playdex.webp";
+import playdexThumb from "../assets/playdex-thumb.webp";
 import { CaseFooter, CaseHeader, Slab } from "./CaseChrome";
 
 /**
@@ -141,6 +142,10 @@ export default function PlaydexCase() {
 
             <img
               src={playdexImg}
+              srcSet={`${playdexThumb} 800w, ${playdexImg} 1600w`}
+              sizes="(min-width: 1152px) 1072px, calc(100vw - 2.5rem)"
+              width="1600"
+              height="900"
               alt="Playdex library: Steam, Epic and GOG games in one cover grid with store badges and playtime"
               loading="lazy"
               decoding="async"

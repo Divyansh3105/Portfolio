@@ -1,10 +1,29 @@
-import { useMemo } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { orbWeb, webCurtain } from "../lib/web";
 
 /**
  * Decorative spider-web primitives. Every one of these is purely ornamental,
  * inherits `currentColor`, and is hidden from assistive tech.
  */
+
+const noSubscribe = () => () => {};
+
+/**
+ * False while prerendering and while hydrating, true straight after.
+ *
+ * The webs' paths were about 120KB of the home page's 190KB of HTML: bytes
+ * every visitor downloaded before the first paint, for ornament. They are now
+ * left out of the prerender and drawn as soon as React takes over. The <svg>
+ * element itself is always rendered, because GSAP finds these by class
+ * (.hero-orb, .about-bg-web, .contact-drape ...), and an element that is
+ * missing when those timelines are built would silently never animate.
+ */
+const useHydrated = () =>
+  useSyncExternalStore(
+    noSubscribe,
+    () => true,
+    () => false,
+  );
 
 const CORNER_ANGLE = {
   tl: -Math.PI * 0.02,
@@ -46,6 +65,7 @@ export function WebCorner({
       }),
     [corner, size, spokes, rings],
   );
+  const hydrated = useHydrated();
 
   // Each corner anchors the web origin (0,0) at its own edge of the viewBox.
   const originX = corner === "tr" || corner === "br" ? size : 0;
@@ -62,6 +82,7 @@ export function WebCorner({
       style={style}
       {...rest}
     >
+      {hydrated && (
       <g
         transform={`translate(${originX} ${originY})`}
         fill="none"
@@ -79,6 +100,7 @@ export function WebCorner({
           ))}
         </g>
       </g>
+      )}
     </svg>
   );
 }
@@ -107,6 +129,7 @@ export function WebOrb({
       }),
     [half, spokes, rings],
   );
+  const hydrated = useHydrated();
 
   return (
     <svg
@@ -119,6 +142,7 @@ export function WebOrb({
       style={style}
       {...rest}
     >
+      {hydrated && (
       <g fill="none" stroke="currentColor" strokeLinecap="round">
         <g strokeWidth={strokeWidth}>
           {spokePaths.map((d, i) => (
@@ -131,6 +155,7 @@ export function WebOrb({
           ))}
         </g>
       </g>
+      )}
     </svg>
   );
 }
@@ -150,6 +175,7 @@ export function WebDrape({
     () => webCurtain({ width, depth, strands, tiers }),
     [width, depth, strands, tiers],
   );
+  const hydrated = useHydrated();
 
   return (
     <svg
@@ -161,6 +187,7 @@ export function WebDrape({
       style={style}
       {...rest}
     >
+      {hydrated && (
       <g fill="none" stroke="currentColor" strokeLinecap="round">
         <g strokeWidth={strokeWidth} opacity="0.85">
           {drops.map((d, i) => (
@@ -173,6 +200,7 @@ export function WebDrape({
           ))}
         </g>
       </g>
+      )}
     </svg>
   );
 }

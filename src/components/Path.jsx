@@ -110,7 +110,7 @@ export default function Path() {
     <section
       id="path"
       ref={root}
-      className="relative overflow-hidden border-t border-ash bg-bone py-24 md:py-36"
+      className="relative overflow-hidden border-t border-ash bg-paper py-24 md:py-36"
     >
       <WebCorner
         corner="tr"

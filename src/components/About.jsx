@@ -285,7 +285,7 @@ export default function About() {
             <Spider size={16} withDragline />
             <span>About</span>
             <span className="h-px w-14 bg-blood/35" />
-            <span className="text-ink/45">01</span>
+            <span className="text-ink/60">02</span>
           </p>
 
           <h2 className="display-tight text-[clamp(1.9rem,4.6vw,4.4rem)] italic">

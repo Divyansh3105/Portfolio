@@ -437,8 +437,8 @@ export const certifications = [
 ];
 
 export const nav = [
-  { label: "About", href: "#about", id: "about" },
   { label: "Work", href: "#work", id: "work" },
+  { label: "About", href: "#about", id: "about" },
   { label: "Path", href: "#path", id: "path" },
   { label: "Skills", href: "#skills", id: "skills" },
   { label: "Contact", href: "#contact", id: "contact" },

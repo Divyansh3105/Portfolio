@@ -27,8 +27,8 @@ export default function App() {
   return (
     <>
       <a
-        href="#about"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[1000] focus:bg-ink focus:px-4 focus:py-3 focus:text-paper"
+        href="#work"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-1000 focus:bg-ink focus:px-4 focus:py-3 focus:text-paper"
       >
         Skip to content
       </a>
@@ -38,13 +38,15 @@ export default function App() {
 
       <main>
         <Hero />
-        <About />
-        {/* Directly after the About copy that claims I wrote a language
-            rather than reading about one - so the claim and its evidence
-            are adjacent rather than a scroll apart. */}
+        {/* Work first: a reviewer's first scroll should land on shipped
+            projects, not a bio. New-grad reviewers look for projects, then
+            education and internships. */}
+        <Work />
+        {/* Directly after the index that lists GravLang, so the claim that
+            I wrote a language and the code proving it sit together. */}
         <Proof />
         <Marquee />
-        <Work />
+        <About />
         <Path />
         <Skills />
       </main>

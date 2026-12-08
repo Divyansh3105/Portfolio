@@ -166,7 +166,7 @@ export default function Work() {
               <SpiderMark size={16} withDragline />
               <span>Selected work</span>
               <span className="h-px w-14 bg-blood/35" />
-              <span className="text-ink/45">02</span>
+              <span className="text-ink/60">01</span>
             </p>
             <h2 className="work-title display-tight text-[clamp(2.6rem,8vw,7rem)]">
               Things I<br />

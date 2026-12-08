@@ -99,7 +99,7 @@ export default function Skills() {
     <section
       id="skills"
       ref={root}
-      className="relative overflow-hidden border-t border-ash bg-paper py-24 md:py-36"
+      className="relative overflow-hidden border-t border-ash bg-bone py-24 md:py-36"
     >
       <WebCorner
         corner="tr"
@@ -132,7 +132,7 @@ export default function Skills() {
           {skillGroups.map((group) => (
             <div
               key={group.title}
-              className="skill-card border border-ink/12 bg-bone/60 p-5 sm:p-6"
+              className="skill-card border border-ink/12 bg-paper/60 p-5 sm:p-6"
             >
               <p className="label-mono mb-5 flex items-center justify-between text-ink/60">
                 <span>{group.title}</span>
@@ -146,7 +146,7 @@ export default function Skills() {
                   <li key={skill}>
                     <span
                       onMouseEnter={() => sound.hover()}
-                      className="skill-tile group flex h-full min-h-[5.25rem] cursor-default flex-col items-center justify-center gap-2 border border-ink/10 bg-paper px-2 py-3 text-center transition-colors duration-300 hover:border-blood/45"
+                      className="skill-tile group flex h-full min-h-21 cursor-default flex-col items-center justify-center gap-2 border border-ink/10 bg-bone px-2 py-3 text-center transition-colors duration-300 hover:border-blood/45"
                     >
                       {/* Fixed-height slot whether or not a mark exists, so
                           the three markless skills (SQL, Zustand, REST APIs)

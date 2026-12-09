@@ -278,13 +278,13 @@ export default function Work() {
                   </span>
                 </div>
 
-                {/* Touch devices get the plate inline rather than on the cursor. */}
-                {!fine && (
-                  <ProjectPlate
-                    project={project}
-                    className="mt-6 max-w-sm md:ml-[5.75rem]"
-                  />
-                )}
+                {/* Touch devices get the plate inline rather than on the cursor,
+                    and so does a mouse below lg, where the floating preview
+                    is hidden. */}
+                <ProjectPlate
+                  project={project}
+                  className={`mt-6 max-w-sm md:ml-23 ${fine ? "lg:hidden" : ""}`}
+                />
 
                 {/* One click target over the whole row, so the number, the
                     title, the summary, the arrow, the stack and the inline

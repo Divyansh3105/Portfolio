@@ -147,10 +147,11 @@ describe("values the build derives", () => {
   });
 
   test("every page busts og:image with the image's real content hash", async () => {
-    const expected = createHash("sha256")
-      .update(await readFile(resolve(ROOT, "public/og.png")))
-      .digest("hex")
-      .slice(0, 8);
+    const hash = async (file) =>
+      createHash("sha256")
+        .update(await readFile(resolve(ROOT, "public", file)))
+        .digest("hex")
+        .slice(0, 8);
 
     for (const page of PAGES) {
       const keys = [...html[page.path].matchAll(/og\.png\?v=([^"']*)/g)].map(
@@ -159,7 +160,9 @@ describe("values the build derives", () => {
       assert.ok(keys.length >= 2, `${page.route} should tag og and twitter`);
       // Every occurrence, not just the first: these used to be bumped by hand
       // in six places, and the failure was always one of them being missed.
-      for (const key of keys) assert.equal(key, expected);
+      for (const [, file, key] of tags) {
+        assert.equal(key, await hash(file), `${page.route} ${file}`);
+      }
     }
   });
 

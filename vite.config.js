@@ -1,5 +1,5 @@
 import { defineConfig, loadEnv } from 'vite'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -78,12 +78,39 @@ function loadingScreen() {
  * Rewrites the og:image and twitter:image cache key to the image's content
  * hash, across every HTML shell. Previously a `?v=2` in six places that had
  * to be bumped by hand, in lockstep, or link previews went stale forever.
+ * Each case study has its own image (og-<name>.png), hashed separately.
  */
-function ogCacheBusting(key) {
+/**
+ * Stamps every sitemap URL with the build date. Each deploy is a full
+ * rebuild of every page, so the build date is when the content last changed.
+ */
+function sitemapLastmod() {
+  let outDir
+  return {
+    name: 'sitemap-lastmod',
+    apply: 'build',
+    configResolved(config) {
+      outDir = config.build.outDir
+    },
+    closeBundle() {
+      const file = resolve(outDir, 'sitemap.xml')
+      if (!existsSync(file)) return
+      const day = new Date().toISOString().slice(0, 10)
+      writeFileSync(file, readFileSync(file, 'utf8').replace(/(<\/loc>)/g, `$1\n    <lastmod>${day}</lastmod>`))
+    },
+  }
+}
+
+
+function ogCacheBusting() {
   return {
     name: 'og-cache-busting',
-    transformIndexHtml(html) {
-      return html.replace(/og\.png\?v=[^"']*/g, `og.png?v=${key}`)
+    async transformIndexHtml(html) {
+      for (const file of new Set(html.match(/og(?:-\w+)?\.png(?=\?v=)/g))) {
+        const key = await ogCacheKey(file)
+        html = html.replaceAll(new RegExp(`\\b${file}\\?v=[^"']*`, 'g'), `${file}?v=${key}`)
+      }
+      return html
     },
   }
 }
@@ -145,7 +172,8 @@ export default defineConfig(async ({ isSsrBuild, mode }) => ({
         CF_BEACON_TOKEN,
     ),
     loadingScreen(),
-    ogCacheBusting(await ogCacheKey()),
+    ogCacheBusting(),
+    sitemapLastmod(),
     preloadDisplayFont(/archivo-latin-wght-normal-[\w-]+\.woff2$/),
   ],
   // Resolved once per Vite invocation and baked into the bundle, so the

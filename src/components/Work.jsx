@@ -147,7 +147,7 @@ export default function Work() {
       className="relative overflow-hidden border-t border-ash bg-paper py-24 md:py-36"
     >
       <div
-        className="pointer-events-none absolute -right-[16%] top-[8%]"
+        className="pointer-events-none absolute right-[-16%] top-[8%]"
         aria-hidden="true"
       >
         <WebOrbMark
@@ -197,7 +197,7 @@ export default function Work() {
                 {/* Ink wash that wipes in from the left on hover. */}
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-[-1.25rem] inset-y-0 -z-10 origin-left scale-x-0 bg-ink transition-transform duration-600 ease-web group-hover:scale-x-100"
+                  className="absolute -inset-x-5 inset-y-0 -z-10 origin-left scale-x-0 bg-ink transition-transform duration-600 ease-web group-hover:scale-x-100"
                 />
 
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center md:gap-8">
@@ -235,7 +235,7 @@ export default function Work() {
                     context, which would trap the links' z-index inside a
                     wrapper that itself paints below the row's click overlay.
                     The list animates instead, so the wrapper stays neutral. */}
-                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 md:pl-[5.75rem]">
+                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 md:pl-23">
                   <ul className="work-meta-item flex flex-wrap gap-x-4 gap-y-2">
                     {project.stack.map((tech) => (
                       <li
@@ -249,7 +249,7 @@ export default function Work() {
 
                   {/* Direct links, raised above the row-wide hit area so they
                       stay independently clickable. */}
-                  <span className="relative z-[2] ml-auto flex items-center gap-2">
+                  <span className="relative z-2 ml-auto flex items-center gap-2">
                     {project.repo && (
                       <a
                         href={project.repo}
@@ -301,7 +301,7 @@ export default function Work() {
                   onClick={() => open(project)}
                   onFocus={() => setActive(project.id)}
                   onBlur={() => setActive(null)}
-                  className="absolute inset-0 z-[1] cursor-pointer"
+                  className="absolute inset-0 z-1 cursor-pointer"
                 >
                   <span className="sr-only">
                     {project.name}: view project details
@@ -367,7 +367,7 @@ export default function Work() {
         <div
           ref={preview}
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 z-30 hidden w-[22rem] opacity-0 lg:block"
+          className="pointer-events-none absolute left-0 top-0 z-30 hidden w-88 opacity-0 lg:block"
         >
           <ProjectPlate project={current} active />
         </div>

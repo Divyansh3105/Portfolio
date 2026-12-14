@@ -104,7 +104,7 @@ export default function Skills() {
       <WebCorner
         corner="tr"
         size={300}
-        className="skills-bg-web !-right-12 !-top-8 text-blood/12"
+        className="skills-bg-web -right-12 -top-8 text-blood/12"
       />
 
       <div className="relative mx-auto max-w-[112rem] px-5 sm:px-8">

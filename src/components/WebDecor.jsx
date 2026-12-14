@@ -210,7 +210,7 @@ export function Thread({ className = "", style }) {
   return (
     <span
       aria-hidden="true"
-      className={`block w-px bg-gradient-to-b from-transparent via-ink/40 to-ink/70 ${className}`}
+      className={`block w-px bg-linear-to-b from-transparent via-ink/40 to-ink/70 ${className}`}
       style={style}
     />
   );

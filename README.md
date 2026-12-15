@@ -19,7 +19,7 @@ way across.
 | Styling | Tailwind CSS v4 (`@theme` design tokens in `src/index.css`) |
 | Motion | GSAP 3 + ScrollTrigger |
 | Fonts | Archivo Variable (display) · IBM Plex Mono (labels), self-hosted |
-| Deploy | Netlify (`netlify.toml` + SPA redirect) |
+| Deploy | Netlify (`netlify.toml`: headers, CSP, trailing-slash redirects) |
 | CI | GitHub Actions — lint + build on every push and PR |
 
 No animation, icon, or utility libraries beyond those — every web, spider,
@@ -104,13 +104,18 @@ src/
   components/
     Nav.jsx            fixed bar (difference blend), scroll spy, resume, sound
     Hero.jsx           layered light/dark plates with a cursor-tracked mask
-    About.jsx          portrait on a thread, clip-path heading, grouped toolkit
-    Marquee.jsx        CSS-only ticker
     Work.jsx           project index with a cursor-following preview plate
     ProjectPlate.jsx   screenshot cover, or generated art where there is none
     ProjectModal.jsx   full project specification in an accessible dialog
+    Proof.jsx          the one code specimen on the page
+    Marquee.jsx        CSS-only ticker
+    About.jsx          portrait on a thread, clip-path heading, bio
     Path.jsx           experience timeline on a scroll-drawn silk line
+    Skills.jsx         toolkit bento with brand marks
     Contact.jsx        mailto + copy-to-clipboard, links, footer
+    ThemeToggle.jsx    light/dark switch (light is the default)
+    CaseChrome.jsx     shared nav/footer for the case-study pages
+    GravLangCase.jsx   /gravlang/ case study (also TalkSpaceCase, PlaydexCase)
     Cursor.jsx         trailing ring (fine pointers only)
     WebMesh.jsx        canvas node mesh tethered to the pointer (hero only)
     WebDecor.jsx       WebCorner / WebOrb / WebDrape / Thread / Spider

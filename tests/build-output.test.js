@@ -243,20 +243,40 @@ function pdfText(pdf) {
     for (const [, body] of s.matchAll(/beginbfchar([\s\S]*?)endbfchar/g)) {
       for (const [, g, u] of body.matchAll(/<(\w+)>\s*<(\w+)>/g)) glyphs.set(hex(g), utf16(u));
     }
-    for (const [, body] of s.matchAll(/beginbfrange([\s\S]*?)endbfrange/g)) {
+    for (let [, body] of s.matchAll(/beginbfrange([\s\S]*?)endbfrange/g)) {
+      // Array form: one target per glyph, <first> <last> [<u> <u> ...].
+      body = body.replace(/<(\w+)>\s*<\w+>\s*\[([^\]]*)\]/g, (_, a, list) => {
+        [...list.matchAll(/<(\w+)>/g)].forEach(([, u], i) => glyphs.set(hex(a) + i, utf16(u)));
+        return "";
+      });
       for (const [, a, z, u] of body.matchAll(/<(\w+)>\s*<(\w+)>\s*<(\w+)>/g)) {
         for (let g = hex(a); g <= hex(z); g++) glyphs.set(g, String.fromCharCode(hex(u) + g - hex(a)));
       }
     }
   }
 
+  // A shown string is either hex glyph ids (CID fonts, mapped above) or a
+  // literal in a one-byte font (Word's exports), read as Latin-1. Kerning
+  // splits words across a TJ array, so pieces are joined with nothing.
+  const ESC = { n: "\n", r: "\r", t: "\t", b: "\b", f: "\f" };
+  const show = (str) =>
+    str.startsWith("<")
+      ? str.slice(1, -1).match(/.{1,4}/g)?.map((g) => glyphs.get(hex(g)) ?? "").join("") ?? ""
+      : str.slice(1, -1).replace(/\\([0-7]{1,3}|.)/gs, (_, e) =>
+          /\d/.test(e) ? String.fromCharCode(parseInt(e, 8)) : (ESC[e] ?? e),
+        );
+  const STRING = /<[0-9A-Fa-f]*>|\((?:\\.|[^\\)])*\)/gs;
   let text = "";
   for (const s of streams) {
-    for (const [, h] of s.matchAll(/<([0-9A-Fa-f]+)>\s*Tj/g)) {
-      for (let i = 0; i < h.length; i += 4) text += glyphs.get(hex(h.slice(i, i + 4))) ?? "";
+    for (const [, array, single] of s.matchAll(
+      /\[((?:<[0-9A-Fa-f]*>|\((?:\\.|[^\\)])*\)|[^\]<(])*)\]\s*TJ|(<[0-9A-Fa-f]*>|\((?:\\.|[^\\)])*\))\s*Tj/gs,
+    )) {
+      for (const [str] of (array ?? single).matchAll(STRING)) text += show(str);
     }
   }
-  return text;
+  // Where one piece ends and the next begins is layout, not text, so all
+  // whitespace goes: callers match "DIVYANSHGARG", not "DIVYANSH GARG".
+  return text.replace(/\s+/g, "");
 }
 
 describe("contact details", () => {
@@ -283,8 +303,8 @@ describe("contact details", () => {
     );
     // Proves the decoding worked. Without it, a PDF this cannot read would
     // pass the phone check below by containing no text at all.
-    assert.ok(text.includes("DIVYANSH GARG"), "could not decode the résumé's text");
-    assert.doesNotMatch(text, /\+91[\s-]*\d{5}/, "the résumé prints a phone number");
+    assert.ok(text.includes("DIVYANSHGARG"), "could not decode the résumé's text");
+    assert.doesNotMatch(text, /\+91-?\d{5}/, "the résumé prints a phone number");
   });
 });
 

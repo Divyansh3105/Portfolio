@@ -1,11 +1,6 @@
 /**
- * Assertions about what the build actually publishes.
- *
- * These exist because the expensive failures here are silent ones. If the
- * prerender step stops injecting markup, every page still returns 200 and
- * still looks perfect in a browser — it is only crawlers, link unfurlers and
- * anything else that does not run JavaScript that sees an empty div, and
- * nobody finds out for months.
+ * Assertions about what the build publishes. The expensive failures are silent: if prerendering
+ * stops, every page still returns 200 and looks fine in a browser, but crawlers see an empty div.
  */
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -38,12 +33,8 @@ before(async () => {
 });
 
 /**
- * Text a JavaScript-less client would see, with decoration stripped out.
- *
- * `joiner` matters more than it looks. Replacing a tag with a space is right
- * for measuring readable text, but it invents whitespace that is not in the
- * document: the heading `Talk<span>Space</span>` has no space in it and is
- * read as one word, so a word-level check has to strip tags to nothing.
+ * Text a JavaScript-less client would see. `joiner` matters: a space for a tag invents whitespace
+ * (`Talk<span>Space</span>` is one word), so word checks strip tags to nothing.
  */
 const ENTITIES = {
   amp: "&",
@@ -64,14 +55,7 @@ const ENTITIES = {
   hellip: "…",
 };
 
-/**
- * Entities are decoded, not deleted.
- *
- * Deleting them was wrong in the same way replacing tags with a space was:
- * it silently rewrites the document. "internships &amp; entry-level" became
- * "internships  entry-level", so a search for the real sentence failed
- * against a page that renders it perfectly.
- */
+/** Entities are decoded, not deleted: deleting turned "internships &amp; entry-level" into "internships  entry-level". */
 function decodeEntities(text) {
   return text
     .replace(/&#x([0-9a-f]+);/gi, (_, hex) =>
@@ -157,8 +141,7 @@ describe("values the build derives", () => {
     for (const page of PAGES) {
       const tags = [...html[page.path].matchAll(/(og(?:-\w+)?\.png)\?v=([^"']*)/g)];
       assert.ok(tags.length >= 2, `${page.route} should tag og and twitter`);
-      // Every occurrence, not just the first: these used to be bumped by hand
-      // in six places, and the failure was always one of them being missed.
+      // Every occurrence: these used to be bumped by hand and one was always missed.
       for (const [, file, key] of tags) {
         assert.equal(key, await hash(file), `${page.route} ${file}`);
       }
@@ -195,10 +178,7 @@ describe("analytics", () => {
 
 describe("availability", () => {
   test("the home page says it is open to work, without JavaScript", () => {
-    // Hardcoded rather than imported from site.js: that module reads
-    // import.meta.env and the __REPO_COUNT__ define, so it only resolves
-    // inside Vite. If the wording changes, change it here too - deliberately,
-    // because this is the line the whole site exists to deliver.
+    // Hardcoded: site.js reads import.meta.env and a define, so it only resolves inside Vite. Change both together.
     assert.ok(
       wordsOf(html["dist/index.html"]).includes(
         "Open to SWE internships & entry-level roles",
@@ -209,17 +189,11 @@ describe("availability", () => {
 });
 
 /**
- * The text of a PDF, without a PDF library.
+ * The text of a PDF, without a PDF library. Streams are Flate-compressed and text is glyph ids,
+ * so inflate everything, collect each font's ToUnicode map, then translate.
  *
- * Content streams are Flate-compressed, and the text in them is glyph ids
- * (`<0058> Tj`), not characters: each font's ToUnicode map says which
- * character a glyph id stands for. Inflate every stream, collect the maps,
- * then translate the glyph strings.
- *
- * shortcut: the fonts' maps are merged into one, so this assumes two fonts never
- * give the same glyph id different characters. It holds for the current
- * export; if a new one breaks it, the DIVYANSH GARG check fails rather than
- * the test passing blind. Map glyphs per font (via each Tf) if that happens.
+ * shortcut: the maps are merged into one, assuming two fonts never give a glyph id different
+ * characters. If a new export breaks that, the DIVYANSHGARG check fails rather than passing blind.
  */
 function pdfText(pdf) {
   const raw = pdf.toString("latin1");
@@ -255,9 +229,8 @@ function pdfText(pdf) {
     }
   }
 
-  // A shown string is either hex glyph ids (CID fonts, mapped above) or a
-  // literal in a one-byte font (Word's exports), read as Latin-1. Kerning
-  // splits words across a TJ array, so pieces are joined with nothing.
+  // A shown string is hex glyph ids (CID fonts) or a Latin-1 literal (Word exports). Kerning splits
+  // words across a TJ array, so pieces are joined with nothing.
   const ESC = { n: "\n", r: "\r", t: "\t", b: "\b", f: "\f" };
   const show = (str) =>
     str.startsWith("<")
@@ -310,19 +283,14 @@ describe("contact details", () => {
 
 describe("the code specimen", () => {
   test("real source is on the home page, not just claims about it", () => {
-    // Tag-free, because each keyword is wrapped in its own span for colour -
-    // so `def _add_sub` is never contiguous in the raw markup even though it
-    // is exactly what the page displays.
+    // Tag-free: each keyword is wrapped in its own span for colour, so `def _add_sub` is never contiguous in raw markup.
     const code = wordsOf(html["dist/index.html"]);
-    // Verbatim from gravlang/core/parser.py. If this drifts from the repo it
-    // should be corrected there and here, not quietly reworded to fit.
+    // Verbatim from gravlang/core/parser.py; correct it there and here, don't reword to fit.
     assert.ok(code.includes("def _add_sub(self):"), "signature missing");
     assert.ok(code.includes("ast.BinOp(left=left"), "node construction missing");
   });
 
   test("it is prerendered, so it reads as code without JavaScript", () => {
-    // Which also means the home page carries the words a search engine would
-    // need to believe there is engineering here, not only design.
     const text = wordsOf(html["dist/index.html"]);
     assert.ok(text.includes("_mul_div"), "the snippet should be in the markup");
     assert.match(text, /Recursive descent/);

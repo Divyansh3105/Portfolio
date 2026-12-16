@@ -1,15 +1,7 @@
 /**
- * The built site, in a real browser.
- *
- * What only a browser can tell us: whether the pages hydrate cleanly.
- * Prerendering means React adopts existing markup rather than building it,
- * and the ways that goes wrong (a mismatch, a ref that is null on the first
- * render) produce a console error and a half-working page, not a build
- * failure. And whether the work index still opens its dialogs.
- *
- * Hermetic on purpose. Every request that is not to the local server is
- * aborted, so no test depends on Cloudflare or a project's live host being
- * reachable, and no test can send real traffic to any of them.
+ * The built site in a real browser: whether the pages hydrate cleanly (a mismatch or a null ref
+ * on first render logs an error and half-works rather than failing the build), and whether the
+ * work index still opens its dialogs. Hermetic: every request not to the local server is aborted.
  */
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
@@ -80,10 +72,9 @@ async function openPage() {
 
   page.on("console", (msg) => {
     if (msg.type() !== "error") return;
-    // The route handler above aborts every third-party request, and the
-    // browser reports each abort as a console error. Those are this harness
-    // talking, not the page. Anything originating from our own origin - which
-    // is where React's hydration warnings come from - is kept.
+    // The route handler aborts third-party requests and the browser logs each as a console
+    // error; that's the harness, not the page. Errors from our own origin (React's hydration
+    // warnings) are kept.
     const from = msg.location()?.url ?? "";
     if (from && !from.startsWith(origin)) return;
     problems.push(msg.text());

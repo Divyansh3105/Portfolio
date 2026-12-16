@@ -1,11 +1,4 @@
-/**
- * Inline icon set.
- *
- * The previous build pulled `lucide-react` in for roughly a dozen glyphs. All
- * of them are single-path outlines at the same 24px grid and 1.6 stroke, so
- * they live here instead — one fewer dependency, and every icon inherits
- * `currentColor` and sizes off one prop like the web decorations do.
- */
+/** Inline icon set: single-path outlines on a 24px grid and 1.6 stroke, inheriting `currentColor`. */
 
 function Icon({ size = 16, className = "", children, fill = "none" }) {
   return (

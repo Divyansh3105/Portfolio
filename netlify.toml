@@ -5,10 +5,8 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# This is not a SPA: it is a handful of prerendered documents. There is deliberately no
-# `/* -> /index.html 200` catch-all, because that answered every unknown URL
-# with the homepage under a 200 - a soft 404. Netlify serves dist/404.html
-# with a real 404 status for anything unmatched.
+# Not a SPA, so no `/* -> /index.html 200` catch-all: it answered every unknown URL with a soft
+# 404. Netlify serves dist/404.html with a real 404 for anything unmatched.
 [[redirects]]
   from = "/gravlang"
   to = "/gravlang/"
@@ -31,14 +29,9 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
-    # Third-party origins, and nothing else is: Cloudflare Web Analytics -
-    # which needs two entries, because the beacon is
-    # served from static.cloudflareinsights.com but reports to
-    # cloudflareinsights.com/cdn-cgi/rum. Allowing only the script origin lets
-    # it load and then silently fail to send anything. The TalkSpace host is
-    # in connect-src for one opaque wake-up ping when its dialog opens.
-    # 'unsafe-inline' on style-src is required - Tailwind is a stylesheet, but
-    # GSAP writes inline `style` attributes on every element it animates.
+    # Cloudflare Web Analytics needs two entries (the beacon loads from static.cloudflareinsights.com
+    # but reports to cloudflareinsights.com/cdn-cgi/rum). The TalkSpace host is in connect-src for one
+    # wake-up ping. style-src 'unsafe-inline' is needed because GSAP writes inline `style` attributes.
     Content-Security-Policy = "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://talkspace-i5d2.onrender.com https://reposcope-k4kb.onrender.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
 
 # Content-hashed filenames, so they can never go stale.

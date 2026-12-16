@@ -3,13 +3,7 @@ import { ArrowUpRight, ExternalLink } from "./Icons";
 import ThemeToggle from "./ThemeToggle";
 import "../lib/loader";
 
-/**
- * Chrome shared by the case-study pages.
- *
- * Extracted when the second one arrived, not in anticipation of it: the
- * header and the closing CTA were identical down to the hover wipe, and the
- * only honest way to keep them that way is to have one of each.
- */
+/** Chrome shared by the case-study pages: the header and closing CTA are identical, so there is one of each. */
 
 /** Monospaced block for verbatim code and output. */
 export function Slab({ children }) {
@@ -58,11 +52,7 @@ export function CaseHeader() {
   );
 }
 
-/**
- * Closing call to action. `live` is optional — GravLang has no deployed URL
- * to send anyone to, so it renders the repo alone rather than a dead button.
- * `children` is the page's fine print.
- */
+/** Closing call to action. `live` is optional (GravLang has no deployed URL); `children` is the fine print. */
 export function CaseFooter({ repo, live, liveLabel = "Live app", children }) {
   return (
     <section className="bg-ink text-paper">

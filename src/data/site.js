@@ -1,14 +1,7 @@
-/**
- * Every piece of copy on the site lives here so the components stay about
- * layout and motion. Merged from both portfolio builds: the V2 voice and
- * structure, carrying the older site's harder detail — project highlights,
- * live/repo links, achievements and certification issuers.
- */
+/** Every piece of copy on the site lives here, so the components stay about layout and motion. */
 
-/* Two sizes per shot. `image` is the full-width plate the modal shows; the
-   `-thumb` at 800w is what the index plates use, and they are the hot path -
-   nine of them render inline on touch. Serving the 1600w file into a 352px
-   slot was costing roughly 800KB a visit for imagery nobody had opened yet. */
+/* `image` is the full-width plate the modal shows; the 800w `-thumb` is what index plates use
+   (nine render inline on touch), saving ~800KB a visit over the 1600w file. */
 import talkspaceImg from "../assets/talkspace.webp";
 import talkspaceThumb from "../assets/talkspace-thumb.webp";
 import gravlangImg from "../assets/gravlang.webp";
@@ -43,16 +36,12 @@ export const profile = {
   live: "https://divyanshgarg3105.netlify.app",
   // BASE_URL is "/" - the site is served from the root on Netlify.
   resume: `${import.meta.env.BASE_URL}Divyansh_Garg_Resume.pdf`,
-  // Counted by the build from the GitHub API rather than typed here, because
-  // a number that only changes when someone remembers to change it is a
-  // number that is quietly wrong most of the time. See scripts/build-facts.js.
+  // Counted by the build from the GitHub API. See scripts/build-facts.js.
   repoCount: __REPO_COUNT__,
 };
 
-/* The year the site was built, in UTC. The © lines and the hero caption read
-   this instead of `new Date()` at render time, which put the visitor's
-   current year into the client render and the build's into the prerendered
-   HTML: every page hydrated with a text mismatch from each 1 January. */
+/* Build year in UTC. Reading `new Date()` at render put the visitor's year in the client and
+   the build's in the HTML: a hydration mismatch every 1 January. */
 export const builtYear = new Date(__BUILT_AT__).getUTCFullYear();
 
 export const about = {
@@ -69,10 +58,7 @@ export const about = {
   ],
 };
 
-/**
- * Grouped rather than a flat list, so the toolkit reads as three areas of
- * competence instead of one undifferentiated wall of nouns.
- */
+/** Grouped so the toolkit reads as three areas of competence. */
 export const skillGroups = [
   {
     title: "Languages",

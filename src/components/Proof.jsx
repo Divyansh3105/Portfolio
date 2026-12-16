@@ -5,20 +5,9 @@ import { ArrowUpRight } from "./Icons";
 import { WebOrb } from "./WebDecor";
 
 /**
- * A developer portfolio that never shows any code.
- *
- * Everything else on this page is a claim about engineering — stacks, counts,
- * summaries. This is the one place the page stops describing and shows the
- * work, and it sits directly after the About copy that says I wrote a
- * language rather than reading about one.
- *
- * Deliberately not a numbered section. The five numbered ones map to the nav,
- * and this is a proof point rather than another chapter, so it reads as an
- * interstitial: full-bleed and inverted, between two pale sections.
- *
- * Verbatim from gravlang/core/parser.py. Trimming it to look tidier would
- * make it decoration; `line=op_tok.line` stays in precisely because it is the
- * unglamorous part that a real implementation has and a snippet would not.
+ * The one place the page shows code rather than describing it: verbatim from
+ * gravlang/core/parser.py. `line=op_tok.line` stays in because it is the unglamorous
+ * part a real implementation has. Not a numbered section; a full-bleed interstitial.
  */
 const SOURCE = `def _add_sub(self):
     left = self._mul_div()
@@ -29,12 +18,9 @@ const SOURCE = `def _add_sub(self):
         left = ast.BinOp(left=left, op=op, right=right, line=op_tok.line)
     return left`;
 
-/* Eight lines of Python do not justify a syntax-highlighting dependency.
-   Splitting on a capturing group keeps the separators, so the keywords come
-   back as their own pieces and everything else passes through untouched. The
-   pattern is intentionally not global: `split` matches every occurrence
-   either way, and a global regex carries `lastIndex` state that would make
-   repeated use of the same object quietly wrong. */
+/* Eight lines of Python don't justify a highlighting dependency. Splitting on a
+   capturing group keeps the separators. The pattern isn't global: a global regex
+   carries `lastIndex` state that would make reuse quietly wrong. */
 const KEYWORD = /\b(def|while|in|if|else|return)\b/;
 const KEYWORDS = new Set(["def", "while", "in", "if", "else", "return"]);
 
@@ -42,11 +28,9 @@ function Code({ source }) {
   return (
     <code>
       {source.split("\n").map((line, i) => (
-        // eslint-disable-next-line react/no-array-index-key
         <span key={i} className="block whitespace-pre">
           {line.split(KEYWORD).map((part, j) =>
             KEYWORDS.has(part) ? (
-              // eslint-disable-next-line react/no-array-index-key
               <span key={j} className="text-blood-soft">
                 {part}
               </span>
@@ -114,9 +98,7 @@ export default function Proof() {
       </div>
 
       <div className="relative mx-auto max-w-[112rem] px-5 sm:px-8">
-        {/* The heading runs the full width rather than sitting in the prose
-            column: at display sizes a 40% column forces breaks like "IT'S /
-            THE", and the line breaks here are chosen, not left to chance. */}
+        {/* Full width, not the prose column: at display sizes a 40% column forces breaks like "IT'S / THE". */}
         <p className="proof-eyebrow label-mono mb-7 flex flex-wrap items-center gap-3 text-blood-soft">
           <span>Specimen</span>
           <span className="h-px w-10 bg-blood-soft/35" />

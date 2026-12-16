@@ -1,22 +1,14 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { orbWeb, webCurtain } from "../lib/web";
 
-/**
- * Decorative spider-web primitives. Every one of these is purely ornamental,
- * inherits `currentColor`, and is hidden from assistive tech.
- */
+/** Decorative spider-web primitives: ornamental, `currentColor`, hidden from assistive tech. */
 
 const noSubscribe = () => () => {};
 
 /**
- * False while prerendering and while hydrating, true straight after.
- *
- * The webs' paths were about 120KB of the home page's 190KB of HTML: bytes
- * every visitor downloaded before the first paint, for ornament. They are now
- * left out of the prerender and drawn as soon as React takes over. The <svg>
- * element itself is always rendered, because GSAP finds these by class
- * (.hero-orb, .about-bg-web, .contact-drape ...), and an element that is
- * missing when those timelines are built would silently never animate.
+ * False while prerendering and hydrating, true straight after. The path data was
+ * ~120KB of the home HTML, so it is drawn after hydration. The <svg> itself always
+ * renders: GSAP finds these by class, and a missing element would never animate.
  */
 const useHydrated = () =>
   useSyncExternalStore(
@@ -67,7 +59,6 @@ export function WebCorner({
   );
   const hydrated = useHydrated();
 
-  // Each corner anchors the web origin (0,0) at its own edge of the viewBox.
   const originX = corner === "tr" || corner === "br" ? size : 0;
   const originY = corner === "bl" || corner === "br" ? size : 0;
 

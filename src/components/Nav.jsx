@@ -30,19 +30,13 @@ export default function Nav() {
     return () => ctx.revert();
   }, []);
 
-  /**
-   * The mobile panel is a modal in everything but name, so it gets the same
-   * hygiene ProjectModal already has: scroll lock, Escape, a Tab trap and
-   * focus restored to the trigger. Without the trap, Tab walked straight out
-   * of the panel and into the page behind it.
-   */
+  // Modal in all but name: scroll lock, Escape, a Tab trap, focus restored to the trigger.
   useEffect(() => {
     if (!open) return;
 
     const scrollbar = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = "hidden";
-    // Compensating for the vanished scrollbar stops the page behind the
-    // panel from jolting sideways as it opens.
+    // Compensate for the vanished scrollbar so the page doesn't jolt sideways.
     document.body.style.paddingRight = `${scrollbar}px`;
 
     const trigger = burger.current;
@@ -64,9 +58,7 @@ export default function Nav() {
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
 
-      // The panel itself holds focus on open, so it counts as "before the
-      // first item" - otherwise Shift+Tab straight after opening walks
-      // backwards out of the trap.
+      // The panel holds focus on open, so it counts as "before the first item".
       const atStart =
         document.activeElement === first ||
         document.activeElement === panel.current;
@@ -90,12 +82,7 @@ export default function Nav() {
     };
   }, [open]);
 
-  /**
-   * Scroll spy, carried over from the previous build but reworked: that one
-   * ran an unthrottled scroll listener that measured `offsetTop` on every
-   * section on every scroll event. An IntersectionObserver gets the same
-   * answer from the browser for free.
-   */
+  // IntersectionObserver instead of measuring offsetTop on every scroll event.
   useEffect(() => {
     const sections = nav
       .map((item) => document.getElementById(item.id))
@@ -108,8 +95,7 @@ export default function Nav() {
         entries.forEach((entry) => {
           visible.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
         });
-        // Whichever tracked section currently occupies the most of the
-        // viewport wins; if none does, no link is marked.
+        // The tracked section occupying most of the viewport wins; none means no link is marked.
         let best = null;
         let bestRatio = 0;
         visible.forEach((ratio, id) => {
@@ -127,18 +113,9 @@ export default function Nav() {
     return () => observer.disconnect();
   }, []);
 
-  /**
-   * `mix-blend-difference` inverts the header against whatever is behind it,
-   * which is legible over the flat bone and ink sections but collapses over
-   * mid-tones: paper (250) against a mid-grey (~125) differences to ~125,
-   * i.e. the same grey it sits on. The portraits and project shots are full
-   * of those greys. Past the hero the header therefore gets a solid ink
-   * scrim, so the difference is always taken against #0a0a0a and the links
-   * stay near-white.
-   *
-   * A scroll listener is fine here where the scroll spy needed an observer:
-   * this reads `scrollY` against a constant and touches no layout.
-   */
+  // mix-blend-difference collapses over mid-tone images, so past the hero a solid
+  // ink scrim keeps the difference taken against #0a0a0a. Reads scrollY only,
+  // so a scroll listener is fine here.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
     onScroll();
@@ -150,8 +127,7 @@ export default function Nav() {
 
   return (
     <>
-      {/* Painted below the header and outside its blend, so the header's
-          difference is taken against a known colour rather than the page. */}
+      {/* Below the header and outside its blend, so the difference is taken against a known colour. */}
       <div className="scroll-progress" aria-hidden="true" />
       <div
         aria-hidden="true"

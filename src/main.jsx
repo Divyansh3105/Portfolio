@@ -10,11 +10,7 @@ const tree = (
   </StrictMode>
 )
 
-// The built HTML ships with this tree already rendered into #root by
-// scripts/prerender.js, so production hydrates it rather than throwing it
-// away and rebuilding it. The dev server serves the shell unrendered - there
-// is nothing there to hydrate, and asking React to try only produces a
-// mismatch - so dev mounts normally.
+// Production hydrates the prerendered #root; the dev server serves an unrendered shell, so dev mounts.
 if (import.meta.env.DEV) {
   createRoot(container).render(tree)
 } else {

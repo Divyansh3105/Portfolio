@@ -1,16 +1,8 @@
 import { WebOrb } from "./WebDecor";
 
 /**
- * A project's cover.
- *
- * Where a project has a real screenshot it is used, drained to greyscale so
- * the set reads as one system rather than a row of competing UIs, and
- * captioned over a gradient. A project with no shot falls back to art
- * generated from its own index and name — a web orb and a ruled grid — which
- * is honest about being a plate rather than pretending to be product imagery.
- * Every project carries a shot today, so that branch is a guard, not a path
- * anything currently takes. (Deliberately not naming projects here: this
- * comment has gone stale twice from doing that.)
+ * A project's cover: its screenshot drained to greyscale so the set reads as one system,
+ * or, as a guard for a project without one, art generated from its index and name.
  */
 export default function ProjectPlate({ project, className = "", active = false }) {
   const dark = project.tone === "ink";
@@ -69,7 +61,6 @@ export default function ProjectPlate({ project, className = "", active = false }
         />
       </div>
 
-      {/* Ruled grid, echoing the section dividers elsewhere on the page. */}
       <div className="absolute inset-0 opacity-20">
         {[25, 50, 75].map((p) => (
           <span

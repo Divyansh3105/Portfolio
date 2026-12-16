@@ -1,10 +1,4 @@
-/**
- * Orb-web geometry.
- *
- * Returns SVG path data for a spider-web: straight radial spokes plus
- * concentric rings whose segments sag toward the centre, which is what makes
- * a web read as a web rather than as a radar chart.
- */
+/** SVG path data for a spider web: radial spokes plus rings whose segments sag toward the centre. */
 
 const round = (n) => Math.round(n * 100) / 100;
 
@@ -56,10 +50,7 @@ export function orbWeb({
   return { spokePaths, ringPaths };
 }
 
-/**
- * A draped cobweb: a slack top line with sagging strands hanging off it and
- * catenary cross-threads linking them.
- */
+/** A draped cobweb: a slack top line, hanging strands, and catenary cross-threads. */
 export function webCurtain({ width = 1200, depth = 200, strands = 9, tiers = 4 }) {
   const gap = width / (strands - 1);
   const drops = [];

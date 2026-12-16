@@ -4,15 +4,7 @@ import { sound } from "../lib/sound";
 import { ArrowUpRight, CloseIcon, ExternalLink, GithubIcon } from "./Icons";
 import ProjectPlate from "./ProjectPlate";
 
-/**
- * Full specification for one project.
- *
- * The previous build had this idea and the right content — full description,
- * highlights, stack, live and source links — but rendered it as a plain div
- * with no dialog semantics: no focus management, no focus trap, and Escape
- * handled through a closure that captured a stale `handleClose`. This version
- * keeps the content and fixes all of that, in V2's type and palette.
- */
+/** Full specification for one project, as an accessible dialog: focus management, trap and Escape. */
 export default function ProjectModal({ project, onClose }) {
   const backdrop = useRef(null);
   const panel = useRef(null);
@@ -20,7 +12,7 @@ export default function ProjectModal({ project, onClose }) {
   const opener = useRef(null);
   const closing = useRef(false);
 
-  /** Animate out, then unmount — guarded so a double-trigger can't stack. */
+  /** Animate out, then unmount; guarded so a double-trigger can't stack. */
   const close = useCallback(() => {
     if (closing.current) return;
     closing.current = true;
@@ -46,8 +38,7 @@ export default function ProjectModal({ project, onClose }) {
     opener.current = document.activeElement;
     const scrollbar = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = "hidden";
-    // Compensating for the vanished scrollbar stops the page behind the
-    // modal from jolting sideways as it opens.
+    // Compensate for the vanished scrollbar so the page doesn't jolt sideways.
     document.body.style.paddingRight = `${scrollbar}px`;
 
     closer.current?.focus();
@@ -102,8 +93,7 @@ export default function ProjectModal({ project, onClose }) {
     };
   }, [close]);
 
-  // Wake a sleeping free-tier host now, so it has had the time spent reading
-  // this dialog to start. Opaque and fire-and-forget.
+  // Wake a sleeping free-tier host so it has started by the time the dialog is read.
   const wake = project?.wake;
   useEffect(() => {
     if (wake) fetch(wake, { mode: "no-cors" }).catch(() => {});
@@ -125,7 +115,6 @@ export default function ProjectModal({ project, onClose }) {
         onClick={(e) => e.stopPropagation()}
         className="relative my-auto w-full max-w-4xl border border-ink/12 bg-paper shadow-[0_40px_80px_-24px_rgba(10,10,10,0.55)]"
       >
-        {/* ---------------- header ---------------- */}
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-ash bg-paper/95 px-5 py-4 backdrop-blur-sm sm:px-8">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="label-mono bg-blood px-2.5 py-1 text-paper">
@@ -150,11 +139,8 @@ export default function ProjectModal({ project, onClose }) {
           </button>
         </div>
 
-        {/* ---------------- body ---------------- */}
         <div className="flex flex-col gap-10 px-5 py-8 sm:px-8 md:px-10 md:py-10">
-          {/* The index plate is cropped to 4:3 to sit in a row; here there is
-              room for the whole shot, so it runs at its own ratio with none
-              of the plate's caption chrome over it. */}
+          {/* The index plate is cropped to 4:3; here the whole shot runs at its own ratio. */}
           <div className="relative">
             {project.image ? (
               <img

@@ -1,12 +1,4 @@
-/**
- * Numbers the build works out for itself, instead of someone remembering to
- * retype them.
- *
- * Both values here were previously literals that went stale silently: the
- * public repository count drifted the moment a repository was created, and
- * the link-preview cache key only changed if you remembered to bump it by
- * hand after replacing the image.
- */
+// Values the build derives itself: the public repo count and image cache keys.
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -14,23 +6,11 @@ import { resolve } from "node:path";
 const ROOT = resolve(import.meta.dirname, "..");
 const GITHUB_USER = "Divyansh3105";
 
-/**
- * Used when GitHub cannot be reached — an offline build, a network blip, or
- * the unauthenticated rate limit, which is per-IP and therefore shared with
- * every other project building on the same CI agent. A slightly stale number
- * is the right failure: it is what the site showed before, and the next
- * successful build corrects it.
- */
+// Used when GitHub is unreachable or rate-limited; a slightly stale count beats a failed build.
 const FALLBACK_REPO_COUNT = 26;
 
-/**
- * `npm run build` runs Vite twice — once for the client, once for SSR — and
- * each invocation is its own process, so each would otherwise make its own
- * request. That is wasteful, and worse, if one call succeeded and the other
- * fell back, the prerendered HTML would disagree with what the client renders
- * and React would have to patch the mismatch on hydration. Caching the answer
- * for a few minutes makes the two passes agree by construction.
- */
+// The build runs Vite twice (client, SSR) in separate processes. Caching the
+// answer keeps both passes agreeing, so prerendered HTML matches the client.
 const CACHE = resolve(ROOT, "node_modules/.cache/build-facts.json");
 const CACHE_TTL_MS = 10 * 60 * 1000;
 
@@ -48,7 +28,7 @@ async function writeCache(count) {
     await mkdir(resolve(ROOT, "node_modules/.cache"), { recursive: true });
     await writeFile(CACHE, JSON.stringify({ at: Date.now(), count }));
   } catch {
-    // A cache that cannot be written is not a reason to fail a build.
+    // Not worth failing a build over.
   }
 }
 
@@ -79,13 +59,7 @@ export async function repoCount() {
   }
 }
 
-/**
- * Short content hash of the link-preview image, used as its cache key.
- *
- * WhatsApp, LinkedIn and Slack cache og:image hard and offer no public purge,
- * so the URL has to change when the image does. Deriving the key from the
- * bytes means it changes exactly when the image changes, and never otherwise.
- */
+/** Short content hash of a public/ image, used as its og:image cache key. */
 export async function ogCacheKey(file = "og.png") {
   const bytes = await readFile(resolve(ROOT, "public", file));
   return createHash("sha256").update(bytes).digest("hex").slice(0, 8);

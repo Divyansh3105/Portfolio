@@ -38,12 +38,9 @@ export default function App() {
 
       <main>
         <Hero />
-        {/* Work first: a reviewer's first scroll should land on shipped
-            projects, not a bio. New-grad reviewers look for projects, then
-            education and internships. */}
+        {/* Work first: reviewers look for shipped projects before the bio. */}
         <Work />
-        {/* Directly after the index that lists GravLang, so the claim that
-            I wrote a language and the code proving it sit together. */}
+        {/* Next to the index that lists GravLang, so the claim and the code proving it sit together. */}
         <Proof />
         <Marquee />
         <About />

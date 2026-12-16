@@ -1,8 +1,6 @@
 <style>
-  /* Loading screen. Lives in the HTML shell, not in React: it has to paint
-     before any script has run, and it is dismissed by src/lib/loader.js.
-     The base styles are the finished state, so with reduced motion (or no
-     animation at all) it is simply a calm static frame. */
+  /* Loading screen. Lives in the HTML shell so it paints before any script; dismissed by
+     src/lib/loader.js. The base styles are the finished state, so without animation it is a static frame. */
   #loader {
     position: fixed;
     inset: 0;

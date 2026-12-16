@@ -1,12 +1,6 @@
 /**
- * Injects the build-time render of each page into its built HTML shell.
- *
- * Without this the deployed HTML is `<div id="root"></div>` and nothing else:
- * every crawler that does not execute JavaScript — link unfurlers, résumé
- * scrapers, most non-Google search bots — sees an empty page.
- *
- * Runs after both Vite builds. The client build writes the shells and the
- * hashed assets; the SSR build writes the renderer this imports.
+ * Injects the build-time render of each page into its built HTML shell, so crawlers that don't
+ * run JavaScript don't see an empty `<div id="root">`. Runs after both Vite builds.
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";

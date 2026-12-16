@@ -6,20 +6,9 @@ import { BrandMark } from "./BrandIcons";
 import { Spider, WebCorner } from "./WebDecor";
 
 /**
- * The toolkit, as its own section.
- *
- * This used to be a row of inline chips at the foot of About, where it read
- * as an afterthought to the bio. Given its own ground it becomes a bento of
- * three competence areas, each tile carrying the real brand mark.
- *
- * Marks sit grey until hovered, then bloom into their own colours - the same
- * move the hero portrait makes with its grayscale-to-colour mask, so a wall
- * of vendor logos never fights the bone/ink/blood palette at rest.
- *
- * Entrance and ambient float follow the discipline the rest of the site
- * uses: the tiles converge on the grid from random directions, and only once
- * that timeline finishes does the float take over. Both touch `y`, which is
- * safe precisely because they never run at the same time.
+ * Toolkit bento. Marks are grey at rest and take their own colours on hover, so
+ * vendor logos never fight the palette. Entrance and float both touch `y`, which
+ * is safe because the float starts only after the entrance finishes.
  */
 export default function Skills() {
   const root = useRef(null);
@@ -44,17 +33,14 @@ export default function Skills() {
           { y: 34, opacity: 0, duration: 0.75, stagger: 0.1 },
           "-=0.45",
         )
-        // Tiles converge on their slots from every direction at once. The
-        // stagger is capped: two dozen tiles at a per-tile delay long enough
-        // to read on six would run for seconds.
+        // Tiles converge from every direction. Stagger is capped: two dozen tiles would otherwise run for seconds.
         .addLabel("tiles", "-=0.4")
         .from(
           ".skill-tile",
           {
             scale: 0.4,
             opacity: 0,
-            // Evaluated per tile, so each arrives from its own direction
-            // rather than all of them from one shared offset.
+            // Evaluated per tile, so each arrives from its own direction.
             x: () => gsap.utils.random(-120, 120),
             y: () => gsap.utils.random(-70, 70),
             rotate: () => gsap.utils.random(-40, 40),
@@ -66,8 +52,7 @@ export default function Skills() {
         );
 
       const startAmbient = () => {
-        // Each tile floats on its own cycle, so the grid never reads as one
-        // repeating mechanical pattern.
+        // Own cycle per tile, so the grid never reads as one mechanical pattern.
         gsap.utils.toArray(".skill-tile").forEach((tile) => {
           gsap.to(tile, {
             y: gsap.utils.random(-7, -3),
@@ -148,11 +133,7 @@ export default function Skills() {
                       onMouseEnter={() => sound.hover()}
                       className="skill-tile group flex h-full min-h-21 cursor-default flex-col items-center justify-center gap-2 border border-ink/10 bg-bone px-2 py-3 text-center transition-colors duration-300 hover:border-blood/45"
                     >
-                      {/* Fixed-height slot whether or not a mark exists, so
-                          the three markless skills (SQL, Zustand, REST APIs)
-                          keep their labels on the same line as the rest of
-                          the row. Grey at rest, true colours on hover - the
-                          hero's mask reveal, borrowed. */}
+                      {/* Fixed-height slot even without a mark (SQL, Zustand, REST APIs), so labels stay on one line. */}
                       <span className="flex h-6 items-center justify-center">
                         <BrandMark
                           skill={skill}

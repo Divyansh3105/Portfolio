@@ -1,30 +1,13 @@
 @import "tailwindcss";
 
-/* ------------------------------------------------------------------
-   Fonts, self-hosted.
-
-   These used to come from Google: a preconnect, then a stylesheet from
-   fonts.googleapis.com, then the woff2 files from fonts.gstatic.com - three
-   hops across two origins, each with its own DNS lookup and TLS handshake,
-   all of it in front of the display face the largest heading is set in.
-   Served from our own origin the chain is one hop shorter and needs no new
-   connection at all, and no visitor is announced to a third party to read
-   a portfolio.
-
-   Archivo is the variable cut, so one file covers 400 through 900 instead of
-   four static weights; only the italic needs a second file. IBM Plex Mono has
-   no variable build, so its two weights stay separate. Each of these sheets
-   declares the same face once per unicode subset, so a browser fetches only
-   the ranges the page actually uses - latin here, and nothing else.
-   ------------------------------------------------------------------ */
+/* Fonts, self-hosted: no third-party hops. Archivo is a variable cut (one file for 400-900,
+   plus the italic); IBM Plex Mono has no variable build. Each sheet declares one face per
+   unicode subset, so only latin is fetched. */
 @import "@fontsource-variable/archivo/wght.css";
 @import "@fontsource-variable/archivo/wght-italic.css";
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 
-/* ------------------------------------------------------------------
-   Design tokens
-   ------------------------------------------------------------------ */
 @theme {
   /* "Archivo Variable" is what the variable cut registers itself as; the
      static "Archivo" is kept behind it so a cached copy still resolves. */
@@ -38,22 +21,16 @@
   --color-bone: #f4f3f1;
   --color-paper: #fafaf8;
   --color-ash: #e6e4e0;
-  --color-smoke: #cfccc6;
   --color-graphite: #6b6862;
 
   /* Ink + accent */
   --color-ink: #0a0a0a;
-  --color-carbon: #141414;
   --color-blood: #c10f1b;
-  --color-blood-deep: #7c0a12;
   --color-blood-soft: #e8636d;
 
   --ease-web: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ------------------------------------------------------------------
-   Base
-   ------------------------------------------------------------------ */
 @layer base {
   :root {
     color-scheme: light;
@@ -100,9 +77,6 @@
   }
 }
 
-/* ------------------------------------------------------------------
-   Utilities
-   ------------------------------------------------------------------ */
 @utility text-balance {
   text-wrap: balance;
 }
@@ -123,9 +97,7 @@
   text-transform: uppercase;
 }
 
-/* ------------------------------------------------------------------
-   Animation primitives (ambient CSS motion only; GSAP owns the rest)
-   ------------------------------------------------------------------ */
+/* Ambient CSS motion only; GSAP owns the rest. */
 @keyframes marquee-slide {
   from {
     transform: translate3d(0, 0, 0);
@@ -139,9 +111,7 @@
   animation: marquee-slide 32s linear infinite;
 }
 
-/* The halo behind the availability dot. Two stacked circles: one solid, one
-   expanding outward and fading, so the status reads as live rather than
-   printed. */
+/* Halo behind the availability dot: one solid circle, one expanding and fading. */
 @keyframes status-ping {
   75%,
   100% {
@@ -154,7 +124,6 @@
   animation: status-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
-
 @media (prefers-reduced-motion: reduce) {
   :root {
     scroll-behavior: auto;
@@ -164,9 +133,7 @@
     animation: none;
   }
 
-  /* Left as a plain dot rather than a pulsing one. The blanket rule below
-     would collapse it to a single 0.001ms cycle anyway, which ends with the
-     halo scaled up and fully transparent - the same result, but by accident. */
+  /* A plain dot: the blanket rule below would collapse the pulse to a single 0.001ms cycle anyway. */
   .status-ping {
     animation: none;
     opacity: 0;
@@ -187,26 +154,15 @@
   }
 }
 
-/* ------------------------------------------------------------------
-   Dark mode
-
-   The palette is inverted rather than re-themed: neutrals swap ends, and the
-   two reds swap with them, because blood is the red that sits on light
-   surfaces and blood-soft the one that sits on dark ones. Sections that are
-   ink-on-bone in light become bone-on-ink in dark, and the inverted
-   interludes (Specimen, Contact) flip the other way, so the page keeps its
-   rhythm and every colour pair keeps the contrast it was chosen for.
-   Unlayered on purpose: it has to beat Tailwind's layered utilities.
-   ------------------------------------------------------------------ */
+/* Dark mode inverts the palette, so the two reds swap too (blood on light, blood-soft on dark)
+   and the inverted interludes flip the other way. Unlayered to beat Tailwind's layered utilities. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --color-bone: #0d0d0c;
   --color-paper: #161615;
   --color-ash: #272624;
-  --color-smoke: #3d3b38;
   --color-graphite: #9b978f;
   --color-ink: #f2f0eb;
-  --color-carbon: #e4e1da;
   --color-blood: #e8636d;
   --color-blood-soft: #c10f1b;
 }
@@ -220,12 +176,7 @@
   background-color: #0a0a0a;
 }
 
-/* ------------------------------------------------------------------
-   Scroll progress
-
-   Scroll-driven animation, so no listener and no JS. Where the browser does
-   not support animation-timeline the bar simply stays collapsed.
-   ------------------------------------------------------------------ */
+/* Scroll-driven animation: no listener, no JS. Without animation-timeline support the bar stays collapsed. */
 @keyframes scroll-progress {
   to {
     transform: scaleX(1);
@@ -250,13 +201,7 @@
   }
 }
 
-/* ------------------------------------------------------------------
-   Print
-
-   Always printed on white, whatever the screen theme. Chrome is hidden, motion
-   is switched off and the viewport-height sections are released so the page
-   flows across sheets instead of stretching one hero over a whole page.
-   ------------------------------------------------------------------ */
+/* Print: always on white; chrome hidden, motion off, viewport-height sections released so the page flows across sheets. */
 @media print {
   :root,
   :root[data-theme="dark"] {
@@ -264,10 +209,8 @@
     --color-bone: #fff;
     --color-paper: #fff;
     --color-ash: #ddd;
-    --color-smoke: #bbb;
     --color-graphite: #444;
     --color-ink: #000;
-    --color-carbon: #111;
     --color-blood: #8a0b14;
     --color-blood-soft: #8a0b14;
   }

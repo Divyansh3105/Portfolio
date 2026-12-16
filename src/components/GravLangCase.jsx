@@ -1,12 +1,8 @@
 import { CaseFooter, CaseHeader, Slab } from "./CaseChrome";
 
 /**
- * The GravLang case study — a standalone page at /gravlang/.
- *
- * Built as its own Vite entry rather than behind a router. There are two of
- * these now; a router still costs more than the two entries do, and they are
- * documents rather than app routes. Every token stream and AST on this page
- * is verbatim output from the interpreter, not prose about it.
+ * The GravLang case study at /gravlang/, its own Vite entry rather than a router route.
+ * Every token stream and AST here is verbatim interpreter output.
  */
 
 /** Real output of Lexer("let total = price * 2 + 5;").tokenize(). */
@@ -86,15 +82,12 @@ const DEMOS = [
 
 const REPO = "https://github.com/Divyansh3105/GravLang";
 
-/* ── page ───────────────────────────────────────────────────────── */
-
 export default function CaseStudy() {
   return (
     <>
       <CaseHeader />
 
       <main>
-        {/* ── hero ── */}
         <section className="border-b border-ash">
           <div className="mx-auto max-w-6xl px-5 pb-16 pt-16 md:px-10 md:pb-24 md:pt-24">
             <p className="label-mono mb-8 text-blood">
@@ -131,7 +124,6 @@ export default function CaseStudy() {
           </div>
         </section>
 
-        {/* ── pipeline ── */}
         <section className="border-b border-ash">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-24">
             <h2 className="display-tight max-w-3xl text-[clamp(2rem,6vw,3.6rem)]">
@@ -160,7 +152,6 @@ export default function CaseStudy() {
                     </span>
                   </div>
 
-                  {/* stage 01 — source */}
                   {stage.n === "01" && (
                     <div className="mt-6">
                       <Slab>
@@ -177,7 +168,6 @@ export default function CaseStudy() {
                     {stage.body}
                   </p>
 
-                  {/* stage 02 — token chips */}
                   {stage.n === "02" && (
                     <ul className="mt-6 flex flex-wrap gap-1.5">
                       {TOKENS.map(([type, value, tone], idx) => (
@@ -198,7 +188,6 @@ export default function CaseStudy() {
                     </ul>
                   )}
 
-                  {/* stage 03 — precedence chain + AST */}
                   {stage.n === "03" && (
                     <>
                       <p className="mt-5 overflow-x-auto font-mono text-[0.74rem] leading-relaxed text-ink/60">
@@ -233,7 +222,6 @@ export default function CaseStudy() {
           </div>
         </section>
 
-        {/* ── decisions ── */}
         <section className="border-b border-ash bg-paper">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-24">
             <h2 className="display-tight max-w-3xl text-[clamp(2rem,6vw,3.6rem)]">
@@ -246,7 +234,6 @@ export default function CaseStudy() {
             </p>
 
             <div className="mt-14 grid gap-12 md:grid-cols-2 md:gap-x-14">
-              {/* 1 */}
               <article className="min-w-0 border-l-2 border-blood pl-6 md:col-span-2">
                 <h3 className="font-display text-[1.15rem] font-semibold leading-snug">
                   Control flow rides on Python exceptions, which sets a trap
@@ -281,7 +268,6 @@ except Exception as e:
                 </div>
               </article>
 
-              {/* 2 */}
               <article className="min-w-0 border-l-2 border-ink/20 pl-6">
                 <h3 className="font-display text-[1.15rem] font-semibold leading-snug">
                   Declaring and assigning are different operations
@@ -304,7 +290,6 @@ except Exception as e:
                 </p>
               </article>
 
-              {/* 3 */}
               <article className="min-w-0 border-l-2 border-ink/20 pl-6">
                 <h3 className="font-display text-[1.15rem] font-semibold leading-snug">
                   f-strings never reach the interpreter
@@ -337,7 +322,6 @@ except Exception as e:
           </div>
         </section>
 
-        {/* ── debugger ── */}
         <section className="border-b border-ash">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-24">
             <h2 className="display-tight max-w-3xl text-[clamp(2rem,6vw,3.6rem)]">
@@ -390,7 +374,6 @@ except Exception as e:
           </div>
         </section>
 
-        {/* ── demos ── */}
         <section className="border-b border-ash bg-paper">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-24">
             <h2 className="display-tight max-w-3xl text-[clamp(2rem,6vw,3.6rem)]">
@@ -414,7 +397,6 @@ except Exception as e:
           </div>
         </section>
 
-        {/* ── what I'd change ── */}
         <section className="border-b border-ash">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-24">
             <h2 className="display-tight max-w-3xl text-[clamp(2rem,6vw,3.6rem)]">

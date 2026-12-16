@@ -2,16 +2,9 @@ import { useEffect, useRef } from "react";
 import { hasFinePointer, prefersReducedMotion } from "../lib/gsap";
 
 /**
- * Ambient drifting node mesh — carried over from the previous build's canvas,
- * with the changes it needed:
- *
- *  - it respects `prefers-reduced-motion` and skips touch devices entirely,
- *  - it renders at device pixel ratio, so the threads aren't soft on retina,
- *  - it stops its rAF loop while the tab is hidden instead of burning frames,
- *  - it sizes to its container rather than the window. In the old build the
- *    canvas was a fixed, full-page layer at z-0 underneath sections that all
- *    paint an opaque background, so it was never actually visible. Scoped to
- *    the hero it sits behind the one composition with room for it.
+ * Ambient drifting node mesh, scoped to the hero. Skips touch devices and
+ * reduced motion, renders at device pixel ratio, sizes to its container and
+ * stops its rAF loop while the tab is hidden.
  */
 
 const MOUSE_RADIUS = 165;
@@ -52,13 +45,11 @@ export default function WebMesh({ className = "" }) {
       r: Math.random() * 1.2 + 0.8,
     }));
 
-    // Parked off-canvas until the pointer actually arrives, so the tethered
-    // threads don't fan out from the centre before anyone has moved a mouse.
+    // Parked off-canvas until the pointer arrives, so threads don't fan out from the centre.
     const mouse = { x: -999, y: -999, tx: -999, ty: -999 };
 
     const draw = () => {
-      // Ease toward the real pointer so the threads lag slightly behind it
-      // rather than snapping frame to frame.
+      // Ease toward the pointer so the threads lag slightly.
       mouse.x += (mouse.tx - mouse.x) * 0.03;
       mouse.y += (mouse.ty - mouse.y) * 0.03;
 
@@ -138,11 +129,8 @@ export default function WebMesh({ className = "" }) {
     };
   }, []);
 
-  // The element is always rendered, even where nothing will draw on it: the
-  // effect above is what decides whether the mesh runs, and a render-time
-  // branch on matchMedia would disagree with the prerendered HTML, which is
-  // produced without a window. An unused canvas is inert - aria-hidden,
-  // pointer-events-none, and never painted into.
+  // Always rendered: a render-time matchMedia branch would disagree with the
+  // prerendered HTML. An unused canvas is inert.
   return (
     <canvas
       ref={canvas}

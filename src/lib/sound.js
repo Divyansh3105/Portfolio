@@ -1,12 +1,4 @@
-/**
- * Tiny Web Audio synth for UI feedback — ported from the previous build.
- *
- * Two deliberate changes from that version: it starts *off* rather than on
- * (a portfolio that makes noise at a visitor uninvited is a portfolio they
- * close), and the choice is persisted, so someone who turns it on keeps it
- * across visits. Every tone is synthesised, so there are no audio assets to
- * download.
- */
+/** Tiny Web Audio synth for UI feedback. Off by default; the choice is persisted. */
 
 const STORAGE_KEY = "dg:sound";
 
@@ -20,7 +12,7 @@ class SoundManager {
       try {
         this.enabled = window.localStorage.getItem(STORAGE_KEY) === "on";
       } catch {
-        // Private mode or blocked storage — stay off.
+        // Storage blocked: stay off.
       }
     }
   }
@@ -47,17 +39,14 @@ class SoundManager {
     try {
       window.localStorage.setItem(STORAGE_KEY, this.enabled ? "on" : "off");
     } catch {
-      // Not being able to remember the choice is not worth failing over.
+      // Storage blocked: the choice just is not remembered.
     }
     this.listeners.forEach((fn) => fn(this.enabled));
     if (this.enabled) this.pluck();
     return this.enabled;
   }
 
-  /**
-   * One oscillator, one gain envelope, gone in under a tenth of a second.
-   * Everything below is a variation on these four numbers.
-   */
+  /** One oscillator and gain envelope. */
   #tone({ type, from, to, gain, duration }) {
     if (!this.enabled) return;
     try {
@@ -79,7 +68,7 @@ class SoundManager {
       osc.start(t);
       osc.stop(t + duration);
     } catch {
-      // Autoplay policy, no audio device — never let sound break the page.
+      // No audio device or autoplay blocked: never break the page.
     }
   }
 
@@ -98,9 +87,3 @@ class SoundManager {
 }
 
 export const sound = new SoundManager();
-
-/** Spread onto any element that should click and chirp. */
-export const sfx = {
-  onMouseEnter: () => sound.hover(),
-  onClick: () => sound.click(),
-};

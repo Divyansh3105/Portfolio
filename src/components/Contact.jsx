@@ -11,9 +11,7 @@ import {
 } from "./Icons";
 import { Spider, WebCorner, WebDrape, WebOrb } from "./WebDecor";
 
-/* Email and these three are the only ways in. No phone number on a public
-   page, and no form: a mailto reaches the same inbox without a third-party
-   relay in between. */
+/* No phone number on a public page and no form: a mailto needs no third-party relay. */
 const links = [
   {
     label: "GitHub",

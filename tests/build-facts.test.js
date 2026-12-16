@@ -1,10 +1,6 @@
 /**
- * The derived build numbers, and specifically the paths that only run when
- * something has gone wrong.
- *
- * The happy path is self-evident when it works. What needed pinning down is
- * that a build does not fail, hang or publish a nonsense number when GitHub
- * is unreachable, rate-limited, or answering with something unexpected.
+ * The derived build numbers, specifically the paths that only run when something has gone wrong:
+ * a build must not fail, hang or publish a nonsense number when GitHub is unreachable or rate-limited.
  */
 import { rm } from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -68,7 +64,6 @@ test("repoCount falls back on a rate-limit response", async () => {
 test("repoCount rejects an implausible payload rather than publishing it", async () => {
   const { repoCount } = await load();
   for (const public_repos of [undefined, null, -4, "many", 0]) {
-    // eslint-disable-next-line no-await-in-loop
     const count = await withFetch(
       async () => ({ ok: true, json: async () => ({ public_repos }) }),
       repoCount,

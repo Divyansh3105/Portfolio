@@ -1,7 +1,6 @@
 name: CI
 
-# The old workflow only deployed, and only on push to main - nothing was ever
-# checked before a merge. Netlify owns deployment now, so this just gates.
+# Netlify owns deployment; this only gates.
 on:
   push:
     branches: [main]
@@ -30,10 +29,8 @@ jobs:
 
       - run: npm run lint
 
-      # Only Chromium. The suite checks behaviour, not rendering differences
-      # between engines, so the other two would be download time for nothing.
+      # Chromium only: the suite checks behaviour, not engine differences.
       - run: npx playwright install --with-deps chromium
 
-      # `npm test` builds first - the build-output and browser tests both
-      # assert against dist/ - so there is no separate build step to run.
+      # `npm test` builds first; the tests assert against dist/.
       - run: npm test

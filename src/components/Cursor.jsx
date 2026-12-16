@@ -3,23 +3,17 @@ import { gsap, useAnimatedPointer } from "../lib/gsap";
 import { MARK_SKILLS } from "../lib/brands";
 import { BrandMark } from "./BrandIcons";
 
-/** How many trail marks exist. They are recycled, so this is also the cap. */
+/** Trail marks, recycled, so also the cap. */
 const TRAIL = MARK_SKILLS.length;
-/** Pointer travel, in px, between one mark and the next. */
+/** Pointer travel in px between marks. */
 const STEP = 74;
 
-/* Slots are assigned their skill once, at module load, so emitting a mark
-   never touches React state - a trail that re-rendered the tree on every
-   pointermove would cost far more than it is worth.
-
-   The order here is fixed rather than shuffled: this markup is prerendered at
-   build time, and a Math.random() at module load would deal a different hand
-   in Node than in the browser, so the HTML being hydrated would not match.
-   The shuffle now happens over slot *indices* inside the effect, which keeps
-   the per-load variety it was there for without touching what is rendered. */
+/* Slots get their skill once at module load, so emitting a mark never touches React
+   state. The order is fixed: a Math.random() here would deal a different hand in Node
+   than in the browser and break hydration. The shuffle happens over slot indices in
+   the effect instead. */
 const TRAIL_SKILLS = MARK_SKILLS;
 
-/** Fisher-Yates over 0..n-1. */
 const shuffledSlots = (n) => {
   const out = Array.from({ length: n }, (_, i) => i);
   for (let i = n - 1; i > 0; i -= 1) {
@@ -29,24 +23,16 @@ const shuffledSlots = (n) => {
   return out;
 };
 
-/**
- * A small trailing ring that swells over anything clickable. Mouse/trackpad
- * only — touch devices and reduced-motion users never render it, and the
- * native cursor is left alone in those cases.
- */
+/** A trailing ring that swells over anything clickable. Mouse only; touch and reduced-motion users never render it. */
 export default function Cursor() {
   const ring = useRef(null);
   const dot = useRef(null);
   const trail = useRef([]);
-  // Nothing is rendered until there is a pointer to follow. That keeps 24
-  // brand marks' worth of path data - the single largest block of markup on
-  // the page - out of the prerendered HTML and out of touch devices' DOM,
-  // where none of it was ever going to be seen.
+  // Nothing renders until there is a pointer, keeping 24 brand marks' path data
+  // out of the prerendered HTML and touch DOMs.
   const on = useAnimatedPointer();
 
-  /* Keyed on `on`, not []: while it is false this component renders null, so
-     every ref below is still null and there is nothing to animate. The effect
-     has to run on the pass where the marks actually mount. */
+  /* Keyed on `on`, not []: until then this renders null and every ref is null. */
   useEffect(() => {
     if (!on) return;
 
@@ -77,9 +63,7 @@ export default function Cursor() {
       let shown = false;
       let wasInteractive = false;
 
-      /* Marks are shed by distance travelled, not by time: a stationary
-         pointer emits nothing, and a fast flick leaves a longer tail,
-         which is what makes it read as a trail rather than a timer. */
+      /* Shed by distance, not time: a stationary pointer emits nothing and a flick leaves a longer tail. */
       let lastX = null;
       let lastY = null;
       let travelled = 0;
@@ -109,8 +93,7 @@ export default function Cursor() {
           ease: "power2.out",
         });
       };
-      // Difference blending keeps the ring readable on both the light and
-      // the dark half of the page, so only the scale needs to change here.
+      // Difference blending keeps the ring readable on light and dark; only scale changes.
       const scaleTo = gsap.quickTo(ring.current, "scale", {
         duration: 0.4,
         ease: "power3.out",
@@ -139,9 +122,7 @@ export default function Cursor() {
           shed(e.clientX, e.clientY);
         }
 
-        // Re-target the scale tween only on an actual enter/leave of an
-        // interactive element, not on every one of the dozens of mousemove
-        // events fired per second while the pointer glides across the page.
+        // Re-target the tween only on an actual enter/leave, not on every mousemove.
         const interactive = !!e.target.closest?.(
           "a, button, [role='button'], input, textarea",
         );

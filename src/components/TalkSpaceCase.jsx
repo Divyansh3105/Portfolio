@@ -1,12 +1,8 @@
 import { CaseFooter, CaseHeader, Slab } from "./CaseChrome";
 
 /**
- * The TalkSpace case study — a standalone page at /talkspace/.
- *
- * Same rule as the GravLang page: every excerpt below is copied out of the
- * repository rather than written for the page, and every number is counted
- * rather than estimated. If the source moves, this goes stale and should be
- * corrected, not quietly rounded.
+ * The TalkSpace case study at /talkspace/. Every excerpt is copied from the repository and
+ * every number is counted; if the source moves, correct this rather than rounding.
  */
 
 const REPO = "https://github.com/Divyansh3105/TalkSpace";
@@ -72,7 +68,6 @@ export default function TalkSpaceCase() {
       <CaseHeader />
 
       <main>
-        {/* ── hero ── */}
         <section className="border-b border-ash">
           <div className="mx-auto max-w-6xl px-5 pb-16 pt-16 md:px-10 md:pb-24 md:pt-24">
             <p className="label-mono mb-8 text-blood">
@@ -108,7 +103,6 @@ export default function TalkSpaceCase() {
           </div>
         </section>
 
-        {/* ── the edge lifecycle ── */}
         <section className="border-b border-ash">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-24">
             <h2 className="display-tight max-w-3xl text-[clamp(2rem,6vw,3.6rem)]">
@@ -201,7 +195,6 @@ await User.findByIdAndUpdate(friendRequest.recipient, {
           </div>
         </section>
 
-        {/* ── decisions ── */}
         <section className="border-b border-ash bg-paper">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-24">
             <h2 className="display-tight max-w-3xl text-[clamp(2rem,6vw,3.6rem)]">
@@ -214,7 +207,6 @@ await User.findByIdAndUpdate(friendRequest.recipient, {
             </p>
 
             <div className="mt-14 grid gap-12 md:grid-cols-2 md:gap-x-14">
-              {/* 1 */}
               <article className="min-w-0 border-l-2 border-blood pl-6 md:col-span-2">
                 <h3 className="font-display text-[1.15rem] font-semibold leading-snug">
                   The password is excluded twice, because one exclusion
@@ -264,7 +256,6 @@ const sanitizedUsers = recommendedUsers.map((user) => {
                 </div>
               </article>
 
-              {/* 2 */}
               <article className="min-w-0 border-l-2 border-ink/20 pl-6">
                 <h3 className="font-display text-[1.15rem] font-semibold leading-snug">
                   One friendship, two representations
@@ -296,7 +287,6 @@ const sanitizedUsers = recommendedUsers.map((user) => {
                 </p>
               </article>
 
-              {/* 3 */}
               <article className="min-w-0 border-l-2 border-ink/20 pl-6">
                 <h3 className="font-display text-[1.15rem] font-semibold leading-snug">
                   Declining and cancelling are the same row
@@ -322,7 +312,6 @@ const isInvolved =
                 </p>
               </article>
 
-              {/* 4 */}
               <article className="min-w-0 border-l-2 border-ink/20 pl-6 md:col-span-2">
                 <h3 className="font-display text-[1.15rem] font-semibold leading-snug">
                   One socket, one owner
@@ -359,7 +348,6 @@ return () => {
           </div>
         </section>
 
-        {/* ── the token ── */}
         <section className="border-b border-ash">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-24">
             <div className="grid gap-10 md:grid-cols-12 md:gap-14">
@@ -426,7 +414,6 @@ export const generateStreamToken = (userId) =>
           </div>
         </section>
 
-        {/* ── what I'd change ── */}
         <section className="border-b border-ash bg-paper">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-24">
             <h2 className="display-tight max-w-3xl text-[clamp(2rem,6vw,3.6rem)]">

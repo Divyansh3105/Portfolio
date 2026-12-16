@@ -1,14 +1,7 @@
 /**
- * Link-preview images for the case studies: public/og-<page>.png, 1200x630.
- *
- * Each case study used to share the home page's og.png, so a shared link to
- * /gravlang/ previewed as the home page. Run by hand when a title changes:
- *
- *   node scripts/og-images.js
- *
- * Not part of `npm run build`: it needs a browser, and the images change only
- * when the copy below does. Uses the Playwright the tests already install,
- * the site's own web geometry and the self-hosted fonts, so it matches og.png.
+ * Link-preview images for the case studies: public/og-<page>.png, 1200x630. Run by hand when a
+ * title changes (`node scripts/og-images.js`); not part of the build because it needs a browser.
+ * Uses the tests' Playwright, the site's web geometry and the self-hosted fonts.
  */
 import { readFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";

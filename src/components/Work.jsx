@@ -8,31 +8,23 @@ import { ArrowUpRight, ExternalLink, GithubIcon } from "./Icons";
 import { Spider as SpiderMark, WebOrb as WebOrbMark } from "./WebDecor";
 
 /**
- * Editorial index of selected work.
- *
- * Rows reveal on scroll behind a clip-path wipe. On a fine pointer a single
- * preview plate follows the cursor and swaps its contents to whichever row is
- * hovered; on touch the plate renders inline inside each row instead.
- *
- * A row opens the full specification rather than navigating away — the live
- * site and the source repo are one click further in, inside the modal, so the
- * index stays a place you can read through without losing your position.
+ * Editorial index of selected work. On a fine pointer one preview plate follows
+ * the cursor; otherwise the plate renders inline in each row. A row opens the
+ * full specification in a modal rather than navigating away.
  */
 export default function Work() {
   const root = useRef(null);
   const preview = useRef(null);
   const [active, setActive] = useState(null);
   const [openProject, setOpenProject] = useState(null);
-  // false while prerendering and on the first client render, which is the
-  // touch variant: inline plates in each row rather than one on the cursor.
-  // See useAnimatedPointer for why it cannot simply read matchMedia here.
+  // false while prerendering and on the first client render (the touch variant).
+  // See useAnimatedPointer for why it cannot read matchMedia here.
   const fine = useAnimatedPointer();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       const reduced = prefersReducedMotion();
 
-      /* ---------- entrance ---------- */
       const head = gsap.timeline({
         scrollTrigger: { trigger: root.current, start: "top 75%", once: true },
         defaults: { ease: "power3.out" },
@@ -71,7 +63,6 @@ export default function Work() {
         if (reduced) rowTl.progress(1);
       });
 
-      /* ---------- ambient ---------- */
       if (!reduced) {
         gsap.to(".work-bg-orb", {
           rotation: 360,
@@ -87,10 +78,8 @@ export default function Work() {
     return () => ctx.revert();
   }, []);
 
-  /* ---------- cursor-tracked preview ---------- */
-  /* Separate from the entrance effect, and keyed on `fine`: the plate is not
-     in the DOM until `fine` turns true, so a []-deps effect would run while
-     the ref is still null and silently never attach the tracker. */
+  /* Keyed on `fine`: the plate isn't in the DOM until then, so a []-deps effect
+     would run with a null ref and never attach the tracker. */
   useEffect(() => {
     if (!fine) return;
     const node = preview.current;
@@ -114,7 +103,6 @@ export default function Work() {
     return () => ctx.revert();
   }, [fine]);
 
-  /* Fade the floating plate in and out as rows are entered and left. */
   useEffect(() => {
     if (!fine || !preview.current) return;
     const anim = gsap.to(preview.current, {
@@ -127,15 +115,13 @@ export default function Work() {
   }, [active, fine]);
 
   const current = projects.find((p) => p.id === active) ?? projects[0];
-  /* Four get the full row; the rest are one line each. Eight rows of equal
-     weight was ~6000px on a phone, and the strongest work drowned in it. */
+  /* Four get the full row, the rest one line: eight equal rows was ~6000px on a phone. */
   const featured = projects.filter((p) => p.featured);
   const more = projects.filter((p) => !p.featured);
 
   const open = (project) => {
     sound.click();
-    // Drop the cursor plate as the modal takes over, so it can't sit on top
-    // of the backdrop while the pointer is still inside the row.
+    // Drop the cursor plate as the modal takes over.
     setActive(null);
     setOpenProject(project);
   };
@@ -159,7 +145,6 @@ export default function Work() {
       </div>
 
       <div className="relative mx-auto max-w-[112rem] px-5 sm:px-8">
-        {/* ---------------- header ---------------- */}
         <div className="mb-14 flex flex-col gap-8 md:mb-20 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="work-eyebrow label-mono mb-7 flex items-center gap-3 text-blood">
@@ -182,7 +167,6 @@ export default function Work() {
           </p>
         </div>
 
-        {/* ---------------- index ---------------- */}
         <ul className="border-t border-ash">
           {featured.map((project) => (
             <li key={project.id}>
@@ -194,7 +178,6 @@ export default function Work() {
                 onMouseLeave={() => setActive(null)}
                 className="work-row group relative isolate border-b border-ash py-7 md:py-9"
               >
-                {/* Ink wash that wipes in from the left on hover. */}
                 <span
                   aria-hidden="true"
                   className="absolute -inset-x-5 inset-y-0 -z-10 origin-left scale-x-0 bg-ink transition-transform duration-600 ease-web group-hover:scale-x-100"
@@ -229,12 +212,9 @@ export default function Work() {
                   </span>
                 </div>
 
-                {/* This wrapper deliberately carries no `work-meta-item`: the
-                    entrance tween leaves `transform: translate(0,0)` on every
-                    element it touches, and a transform makes a stacking
-                    context, which would trap the links' z-index inside a
-                    wrapper that itself paints below the row's click overlay.
-                    The list animates instead, so the wrapper stays neutral. */}
+                {/* No `work-meta-item` on this wrapper: the entrance tween leaves a transform on
+                    it, which makes a stacking context and traps the links' z-index below the
+                    row's click overlay. The list animates instead. */}
                 <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 md:pl-23">
                   <ul className="work-meta-item flex flex-wrap gap-x-4 gap-y-2">
                     {project.stack.map((tech) => (
@@ -247,8 +227,7 @@ export default function Work() {
                     ))}
                   </ul>
 
-                  {/* Direct links, raised above the row-wide hit area so they
-                      stay independently clickable. */}
+                  {/* Raised above the row-wide hit area so the links stay clickable. */}
                   <span className="relative z-2 ml-auto flex items-center gap-2">
                     {project.repo && (
                       <a
@@ -278,24 +257,15 @@ export default function Work() {
                   </span>
                 </div>
 
-                {/* Touch devices get the plate inline rather than on the cursor,
-                    and so does a mouse below lg, where the floating preview
-                    is hidden. */}
+                {/* Inline plate for touch, and for a mouse below lg where the floating preview is hidden. */}
                 <ProjectPlate
                   project={project}
                   className={`mt-6 max-w-sm md:ml-23 ${fine ? "lg:hidden" : ""}`}
                 />
 
-                {/* One click target over the whole row, so the number, the
-                    title, the summary, the arrow, the stack and the inline
-                    plate all open the project.
-
-                    This is a real element rather than a `::after` on the
-                    title: as a pseudo-element it was painted with the title
-                    and every later sibling in the row covered it, which left
-                    only the title text itself clickable. Rendered last and
-                    positioned, it sits above the row's content — and below
-                    the direct links, which carry `z-2`. */}
+                {/* One click target over the whole row. A real element rather than a `::after`,
+                    which every later sibling covered. Last and positioned, so it sits above the
+                    content and below the direct links (`z-2`). */}
                 <button
                   type="button"
                   onClick={() => open(project)}
@@ -312,7 +282,6 @@ export default function Work() {
           ))}
         </ul>
 
-        {/* ---------------- more ---------------- */}
         <div className="mt-16">
           <p className="label-mono mb-5 text-ink/60">More projects</p>
           <ul className="border-t border-ash">
@@ -329,7 +298,6 @@ export default function Work() {
                 <span className="label-mono ml-auto hidden text-ink/60 md:inline">
                   {project.stack.slice(0, 3).join(" · ")}
                 </span>
-                {/* Same whole-row target as the featured rows. */}
                 <button
                   type="button"
                   onClick={() => open(project)}
@@ -362,7 +330,6 @@ export default function Work() {
         </div>
       </div>
 
-      {/* ---------------- floating preview ---------------- */}
       {fine && (
         <div
           ref={preview}

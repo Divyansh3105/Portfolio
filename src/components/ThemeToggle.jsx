@@ -14,10 +14,8 @@ const subscribe = (notify) => {
 const isDark = () => document.documentElement.dataset.theme === "dark";
 
 /**
- * Light is the default and the designed look; dark is opt-in and remembered.
- * public/boot.js applies the stored choice before first paint, so this only
- * has to follow the attribute (the server snapshot is always light, so the
- * prerendered markup matches the first client render) and flip it.
+ * Light is the default; dark is opt-in and remembered. public/boot.js applies the stored
+ * choice before first paint, so this only follows the attribute (server snapshot: light).
  */
 export default function ThemeToggle({ className = "" }) {
   const dark = useSyncExternalStore(subscribe, isDark, () => false);

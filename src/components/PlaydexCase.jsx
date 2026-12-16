@@ -3,11 +3,8 @@ import playdexThumb from "../assets/playdex-thumb.webp";
 import { CaseFooter, CaseHeader, Slab } from "./CaseChrome";
 
 /**
- * The Playdex case study — a standalone page at /playdex/.
- *
- * Same rule as the other two: every excerpt is copied out of the repository
- * (scan.mjs and main.mjs), and every number is counted from it. If the source
- * moves, this goes stale and should be corrected, not quietly rounded.
+ * The Playdex case study at /playdex/. Every excerpt is copied from the repository
+ * (scan.mjs and main.mjs) and every number is counted from it.
  */
 
 const REPO = "https://github.com/Divyansh3105/playdex";
@@ -104,7 +101,6 @@ export default function PlaydexCase() {
       <CaseHeader />
 
       <main>
-        {/* ── hero ── */}
         <section className="border-b border-ash">
           <div className="mx-auto max-w-6xl px-5 pb-16 pt-16 md:px-10 md:pb-24 md:pt-24">
             <p className="label-mono mb-8 text-blood">
@@ -154,7 +150,6 @@ export default function PlaydexCase() {
           </div>
         </section>
 
-        {/* ── three formats ── */}
         <section className="border-b border-ash">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-24">
             <h2 className="display-tight max-w-3xl text-[clamp(2rem,6vw,3.6rem)]">
@@ -211,7 +206,6 @@ export default function PlaydexCase() {
           </div>
         </section>
 
-        {/* ── untrusted input ── */}
         <section className="border-b border-ash bg-paper">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-24">
             <div className="grid gap-10 md:grid-cols-12 md:gap-14">
@@ -317,7 +311,6 @@ ipcMain.handle('launch', (e, id) => {
           </div>
         </section>
 
-        {/* ── counting ── */}
         <section className="border-b border-ash">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-24">
             <div className="grid gap-10 md:grid-cols-2 md:gap-14">
@@ -377,7 +370,6 @@ ipcMain.handle('launch', (e, id) => {
           </div>
         </section>
 
-        {/* ── what I'd change ── */}
         <section className="border-b border-ash bg-paper">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-24">
             <h2 className="display-tight max-w-3xl text-[clamp(2rem,6vw,3.6rem)]">

@@ -33,7 +33,6 @@ export default function Path() {
         );
       if (reduced) head.progress(1);
 
-      /* The thread draws itself in step with the scroll position. */
       const line = gsap.fromTo(
         ".path-line",
         { scaleY: 0 },
@@ -134,7 +133,6 @@ export default function Path() {
         </div>
 
         <div className="path-list relative">
-          {/* The silk line. */}
           <span
             aria-hidden="true"
             className="path-line absolute left-[7px] top-2 hidden h-[calc(100%-2rem)] w-px bg-gradient-to-b from-ink/60 via-ink/35 to-transparent md:block"
@@ -146,7 +144,6 @@ export default function Path() {
                 key={item.org}
                 className="path-entry relative grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] md:gap-14 md:pl-12"
               >
-                {/* Node on the line. */}
                 <span
                   aria-hidden="true"
                   className="path-node absolute left-0 top-2 hidden h-[15px] w-[15px] items-center justify-center md:flex"
@@ -211,7 +208,6 @@ export default function Path() {
           </ol>
         </div>
 
-        {/* ---------------- certifications ---------------- */}
         <div className="path-certs mt-20 border-t border-ash pt-10">
           <p className="label-mono mb-6 text-ink/60">Courses</p>
           <ul className="grid grid-cols-1 gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">

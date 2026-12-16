@@ -10,24 +10,18 @@ import { sound } from "../lib/sound";
 import { ready } from "../lib/loader";
 import { FileIcon } from "./Icons";
 
-/* The plate is 136px wide on phones and 240px at most, so the 768px original
-   only earns its bytes on a 3x screen. Both stacked copies share these, so
-   the browser fetches one file for the pair. */
+/* The plate is 136–240px wide, so the 768px original only earns its bytes on a 3x screen.
+   Both stacked copies share these, so the browser fetches one file for the pair. */
 const portraitSrcSet = `${portrait320} 320w, ${portrait480} 480w, ${portrait} 768w`;
 const portraitSizes =
   "(min-width: 1280px) 240px, (min-width: 1024px) 208px, (min-width: 640px) 176px, 136px";
 
 /**
- * Full-bleed opening composition.
- *
- * The portrait plate holds two stacked copies of the same photograph: a
- * desaturated base and, above it, a full-colour print masked by a soft circle
- * whose radius and centre are CSS custom properties. GSAP drives those
- * properties from the pointer, so the cursor wipes colour across the image
- * while the rest of the page stays still.
+ * Full-bleed opening. The portrait holds two stacked copies of one photograph: a
+ * desaturated base and a full-colour print masked by a circle whose radius and centre
+ * are CSS custom properties that GSAP drives from the pointer.
  */
 
-/** How far outside the frame the pointer can stray before the reveal closes. */
 const REVEAL_MARGIN = 110;
 
 export default function Hero() {
@@ -43,7 +37,6 @@ export default function Hero() {
       let cleanup;
       const reduced = prefersReducedMotion();
 
-      /* ---------- entrance ---------- */
       const tl = gsap.timeline({
         defaults: { ease: "power4.out" },
         // Held until the loading screen starts to lift (src/lib/loader.js).
@@ -96,7 +89,6 @@ export default function Hero() {
       if (reduced) tl.progress(1);
       else ready.then(() => tl.delay(0.15).play());
 
-      /* ---------- ambient, continuous ---------- */
       if (!reduced) {
         gsap.to(".hero-orb", {
           rotation: 360,
@@ -121,7 +113,6 @@ export default function Hero() {
         });
       }
 
-      /* ---------- pointer-tracked reveal on the portrait ---------- */
       const setX = gsap.quickTo(maskEl, "--mx", {
         duration: 0.35,
         ease: "power3",
@@ -148,9 +139,7 @@ export default function Hero() {
         gsap.set(maskEl, { "--r": "0px" });
 
         let open = false;
-        /* The listener sits on the whole section so the parallax still reads,
-           but the mask itself is measured against the frame, so colour only
-           ever appears inside the portrait. */
+        /* Listener on the whole section so the parallax reads; the mask is measured against the frame. */
         const onMove = (e) => {
           const rect = el.getBoundingClientRect();
           const nx = (e.clientX - rect.left) / rect.width - 0.5;
@@ -222,9 +211,7 @@ export default function Hero() {
       ref={root}
       className="relative flex min-h-svh w-full flex-col overflow-hidden bg-bone lg:block lg:h-svh lg:min-h-152"
     >
-      {/* ---------------- background webs ---------------- */}
-      {/* On a phone the name and status sit over the lower half of the
-          webs; fading them out there keeps the type readable. */}
+      {/* On a phone the name and status sit over the lower webs; fading them keeps the type readable. */}
       <div
         className="pointer-events-none absolute inset-0 mask-[linear-gradient(to_bottom,#000_30%,rgba(0,0,0,0.15)_55%)] md:mask-none"
         aria-hidden="true"
@@ -256,11 +243,7 @@ export default function Hero() {
         />
       </div>
 
-      {/* ---------------- portrait plate ---------------- */}
-      {/* Below lg the plate sits in the flow above the type rather than
-          pinned over it: pinned to the top while the type is pinned to the
-          bottom, the two met on any phone shorter than ~810px. In flow, a
-          short screen makes the hero taller instead of overlapping. */}
+      {/* Below lg the plate sits in flow above the type: pinned, it met the pinned type on phones under ~810px. */}
       <div
         data-depth="1.5"
         className="hero-plate hero-parallax pointer-events-none relative mr-[5vw] mt-[13vh] w-34 self-end sm:w-44 lg:absolute lg:right-[5vw] lg:top-[16vh] lg:mr-0 lg:mt-0 lg:w-52 xl:w-60"
@@ -329,16 +312,9 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ---------------- foreground type ---------------- */}
       <div className="pointer-events-none relative mx-auto flex w-full max-w-[112rem] flex-1 flex-col justify-end px-5 pb-10 pt-10 sm:px-8 md:pb-14 lg:h-full lg:pt-0">
-        {/* Availability used to sit here in the same 11px label style as the
-            scroll cue and the section numbers - the most consequential line
-            on the page set as decoration. It is now a status in its own
-            right: accent colour, its own frame, and a live dot. Location
-            stays a label, because location is genuinely secondary. */}
-        {/* From lg up the portrait plate sits at the right of this row, so
-            the row stops short of it and the location wraps instead of
-            running underneath (plate width + its frame, less the gutter). */}
+        {/* Availability is a status in its own right (accent colour, frame, live dot); location stays a label. */}
+        {/* From lg up the row stops short of the portrait plate so the location wraps instead of running under it. */}
         <div className="hero-eyebrow hero-anim invisible mb-6 flex flex-wrap items-center gap-x-5 gap-y-3 lg:pr-[calc(5vw+13rem)] xl:pr-[calc(5vw+15rem)]">
           <p className="inline-flex items-center gap-3 border border-blood/35 bg-blood/[0.07] px-3.5 py-2 text-blood">
             <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
@@ -360,8 +336,7 @@ export default function Hero() {
           <span className="sr-only">
             {profile.first} {profile.last}, {profile.role}
           </span>
-          {/* From lg up the portrait plate occupies the top right, so the
-              name is sized to stop short of it rather than run underneath. */}
+          {/* From lg up the name is sized to stop short of the portrait plate. */}
           <span
             aria-hidden="true"
             className="display-tight block text-[clamp(3.4rem,15.5vw,15.5rem)] text-ink lg:text-[clamp(3rem,12.4vw,12.5rem)]"
@@ -389,14 +364,8 @@ export default function Hero() {
         </div>
 
         <div className="pointer-events-auto mt-9 flex flex-wrap items-center gap-3">
-          {/* The lift lives on the inner span, not the anchor itself: GSAP
-              owns `transform` on `.hero-cta` for its entrance drop, and a
-              second, CSS-transition-driven `transform` from a hover utility
-              on that same element and property fights it -- once, briefly,
-              during the overlap window, but it can leave the anchor's own
-              transform permanently mis-set afterward. Moving the hover
-              transform to a sibling GSAP never touches sidesteps the
-              conflict entirely. */}
+          {/* The lift lives on the inner span: GSAP owns `transform` on `.hero-cta` for its
+              entrance, and a CSS hover transform on the same element fights it. */}
           <a
             href="#work"
             onClick={() => sound.click()}
@@ -451,7 +420,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ---------------- scroll cue ---------------- */}
       <div className="hero-meta hero-anim invisible pointer-events-none absolute bottom-10 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex">
         <span className="label-mono text-ink/60">Scroll</span>
         <span className="relative block h-14 w-px bg-ink/20">

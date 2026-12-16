@@ -10,6 +10,7 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { inflateSync } from "node:zlib";
 import assert from "node:assert/strict";
 import test, { before, describe } from "node:test";
 
@@ -147,19 +148,20 @@ describe("values the build derives", () => {
   });
 
   test("every page busts og:image with the image's real content hash", async () => {
-    const expected = createHash("sha256")
-      .update(await readFile(resolve(ROOT, "public/og.png")))
-      .digest("hex")
-      .slice(0, 8);
+    const hash = async (file) =>
+      createHash("sha256")
+        .update(await readFile(resolve(ROOT, "public", file)))
+        .digest("hex")
+        .slice(0, 8);
 
     for (const page of PAGES) {
-      const keys = [...html[page.path].matchAll(/og\.png\?v=([^"']*)/g)].map(
-        (m) => m[1],
-      );
-      assert.ok(keys.length >= 2, `${page.route} should tag og and twitter`);
+      const tags = [...html[page.path].matchAll(/(og(?:-\w+)?\.png)\?v=([^"']*)/g)];
+      assert.ok(tags.length >= 2, `${page.route} should tag og and twitter`);
       // Every occurrence, not just the first: these used to be bumped by hand
       // in six places, and the failure was always one of them being missed.
-      for (const key of keys) assert.equal(key, expected);
+      for (const [, file, key] of tags) {
+        assert.equal(key, await hash(file), `${page.route} ${file}`);
+      }
     }
   });
 
@@ -206,6 +208,77 @@ describe("availability", () => {
   });
 });
 
+/**
+ * The text of a PDF, without a PDF library.
+ *
+ * Content streams are Flate-compressed, and the text in them is glyph ids
+ * (`<0058> Tj`), not characters: each font's ToUnicode map says which
+ * character a glyph id stands for. Inflate every stream, collect the maps,
+ * then translate the glyph strings.
+ *
+ * shortcut: the fonts' maps are merged into one, so this assumes two fonts never
+ * give the same glyph id different characters. It holds for the current
+ * export; if a new one breaks it, the DIVYANSH GARG check fails rather than
+ * the test passing blind. Map glyphs per font (via each Tf) if that happens.
+ */
+function pdfText(pdf) {
+  const raw = pdf.toString("latin1");
+  const streams = [];
+  for (const m of raw.matchAll(/stream\r?\n/g)) {
+    const start = m.index + m[0].length;
+    try {
+      streams.push(
+        inflateSync(pdf.subarray(start, raw.indexOf("endstream", start))).toString("latin1"),
+      );
+    } catch {
+      // Not a Flate stream (an image, say): no text in it.
+    }
+  }
+
+  const hex = (h) => parseInt(h, 16);
+  // Map targets are UTF-16BE and can be several units long ("fi" ligature).
+  const utf16 = (h) => String.fromCharCode(...h.match(/.{4}/g).map(hex));
+  const glyphs = new Map();
+  for (const s of streams) {
+    for (const [, body] of s.matchAll(/beginbfchar([\s\S]*?)endbfchar/g)) {
+      for (const [, g, u] of body.matchAll(/<(\w+)>\s*<(\w+)>/g)) glyphs.set(hex(g), utf16(u));
+    }
+    for (let [, body] of s.matchAll(/beginbfrange([\s\S]*?)endbfrange/g)) {
+      // Array form: one target per glyph, <first> <last> [<u> <u> ...].
+      body = body.replace(/<(\w+)>\s*<\w+>\s*\[([^\]]*)\]/g, (_, a, list) => {
+        [...list.matchAll(/<(\w+)>/g)].forEach(([, u], i) => glyphs.set(hex(a) + i, utf16(u)));
+        return "";
+      });
+      for (const [, a, z, u] of body.matchAll(/<(\w+)>\s*<(\w+)>\s*<(\w+)>/g)) {
+        for (let g = hex(a); g <= hex(z); g++) glyphs.set(g, String.fromCharCode(hex(u) + g - hex(a)));
+      }
+    }
+  }
+
+  // A shown string is either hex glyph ids (CID fonts, mapped above) or a
+  // literal in a one-byte font (Word's exports), read as Latin-1. Kerning
+  // splits words across a TJ array, so pieces are joined with nothing.
+  const ESC = { n: "\n", r: "\r", t: "\t", b: "\b", f: "\f" };
+  const show = (str) =>
+    str.startsWith("<")
+      ? str.slice(1, -1).match(/.{1,4}/g)?.map((g) => glyphs.get(hex(g)) ?? "").join("") ?? ""
+      : str.slice(1, -1).replace(/\\([0-7]{1,3}|.)/gs, (_, e) =>
+          /\d/.test(e) ? String.fromCharCode(parseInt(e, 8)) : (ESC[e] ?? e),
+        );
+  const STRING = /<[0-9A-Fa-f]*>|\((?:\\.|[^\\)])*\)/gs;
+  let text = "";
+  for (const s of streams) {
+    for (const [, array, single] of s.matchAll(
+      /\[((?:<[0-9A-Fa-f]*>|\((?:\\.|[^\\)])*\)|[^\]<(])*)\]\s*TJ|(<[0-9A-Fa-f]*>|\((?:\\.|[^\\)])*\))\s*Tj/gs,
+    )) {
+      for (const [str] of (array ?? single).matchAll(STRING)) text += show(str);
+    }
+  }
+  // Where one piece ends and the next begins is layout, not text, so all
+  // whitespace goes: callers match "DIVYANSHGARG", not "DIVYANSH GARG".
+  return text.replace(/\s+/g, "");
+}
+
 describe("contact details", () => {
   test("no page publishes a phone number", () => {
     // Removed on purpose: a public page is scraped, and a number on it is
@@ -220,6 +293,18 @@ describe("contact details", () => {
         `${page.route} prints a phone number`,
       );
     }
+  });
+
+  test("the published résumé does not print a phone number either", async () => {
+    // The HTML check above never looked inside the PDF, which is the file a
+    // recruiter actually downloads.
+    const text = pdfText(
+      await readFile(resolve(ROOT, "dist/Divyansh_Garg_Resume.pdf")),
+    );
+    // Proves the decoding worked. Without it, a PDF this cannot read would
+    // pass the phone check below by containing no text at all.
+    assert.ok(text.includes("DIVYANSHGARG"), "could not decode the résumé's text");
+    assert.doesNotMatch(text, /\+91-?\d{5}/, "the résumé prints a phone number");
   });
 });
 

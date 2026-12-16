@@ -99,12 +99,12 @@ export default function Skills() {
     <section
       id="skills"
       ref={root}
-      className="relative overflow-hidden border-t border-ash bg-paper py-24 md:py-36"
+      className="relative overflow-hidden border-t border-ash bg-bone py-24 md:py-36"
     >
       <WebCorner
         corner="tr"
         size={300}
-        className="skills-bg-web !-right-12 !-top-8 text-blood/12"
+        className="skills-bg-web -right-12 -top-8 text-blood/12"
       />
 
       <div className="relative mx-auto max-w-[112rem] px-5 sm:px-8">
@@ -114,7 +114,7 @@ export default function Skills() {
               <Spider size={16} withDragline />
               <span>Skills</span>
               <span className="h-px w-14 bg-blood/35" />
-              <span className="text-ink/45">04</span>
+              <span className="text-ink/60">04</span>
             </p>
             <h2 className="skills-head display-tight text-[clamp(2.6rem,8vw,7rem)]">
               What I
@@ -132,11 +132,11 @@ export default function Skills() {
           {skillGroups.map((group) => (
             <div
               key={group.title}
-              className="skill-card border border-ink/12 bg-bone/60 p-5 sm:p-6"
+              className="skill-card border border-ink/12 bg-paper/60 p-5 sm:p-6"
             >
-              <p className="label-mono mb-5 flex items-center justify-between text-ink/45">
+              <p className="label-mono mb-5 flex items-center justify-between text-ink/60">
                 <span>{group.title}</span>
-                <span className="tabular-nums text-ink/25">
+                <span className="tabular-nums text-ink/60">
                   {String(group.items.length).padStart(2, "0")}
                 </span>
               </p>
@@ -146,7 +146,7 @@ export default function Skills() {
                   <li key={skill}>
                     <span
                       onMouseEnter={() => sound.hover()}
-                      className="skill-tile group flex h-full min-h-[5.25rem] cursor-default flex-col items-center justify-center gap-2 border border-ink/10 bg-paper px-2 py-3 text-center transition-colors duration-300 hover:border-blood/45"
+                      className="skill-tile group flex h-full min-h-21 cursor-default flex-col items-center justify-center gap-2 border border-ink/10 bg-bone px-2 py-3 text-center transition-colors duration-300 hover:border-blood/45"
                     >
                       {/* Fixed-height slot whether or not a mark exists, so
                           the three markless skills (SQL, Zustand, REST APIs)

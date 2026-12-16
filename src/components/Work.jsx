@@ -147,7 +147,7 @@ export default function Work() {
       className="relative overflow-hidden border-t border-ash bg-paper py-24 md:py-36"
     >
       <div
-        className="pointer-events-none absolute -right-[16%] top-[8%]"
+        className="pointer-events-none absolute right-[-16%] top-[8%]"
         aria-hidden="true"
       >
         <WebOrbMark
@@ -166,7 +166,7 @@ export default function Work() {
               <SpiderMark size={16} withDragline />
               <span>Selected work</span>
               <span className="h-px w-14 bg-blood/35" />
-              <span className="text-ink/45">02</span>
+              <span className="text-ink/60">01</span>
             </p>
             <h2 className="work-title display-tight text-[clamp(2.6rem,8vw,7rem)]">
               Things I<br />
@@ -197,11 +197,11 @@ export default function Work() {
                 {/* Ink wash that wipes in from the left on hover. */}
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-[-1.25rem] inset-y-0 -z-10 origin-left scale-x-0 bg-ink transition-transform duration-600 ease-web group-hover:scale-x-100"
+                  className="absolute -inset-x-5 inset-y-0 -z-10 origin-left scale-x-0 bg-ink transition-transform duration-600 ease-web group-hover:scale-x-100"
                 />
 
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-center md:gap-8">
-                  <span className="work-meta-item label-mono text-ink/40 transition-colors duration-500 group-hover:text-blood-soft">
+                  <span className="work-meta-item label-mono text-ink/60 transition-colors duration-500 group-hover:text-blood-soft">
                     {project.index}
                   </span>
 
@@ -214,7 +214,7 @@ export default function Work() {
                   </p>
 
                   <span className="work-meta-item flex items-center gap-4">
-                    <span className="label-mono hidden text-ink/40 transition-colors duration-500 group-hover:text-paper/60 lg:inline">
+                    <span className="label-mono hidden text-ink/60 transition-colors duration-500 group-hover:text-paper/60 lg:inline">
                       {project.year}
                     </span>
                     <span
@@ -235,12 +235,12 @@ export default function Work() {
                     context, which would trap the links' z-index inside a
                     wrapper that itself paints below the row's click overlay.
                     The list animates instead, so the wrapper stays neutral. */}
-                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 md:pl-[5.75rem]">
+                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 md:pl-23">
                   <ul className="work-meta-item flex flex-wrap gap-x-4 gap-y-2">
                     {project.stack.map((tech) => (
                       <li
                         key={tech}
-                        className="label-mono text-ink/45 transition-colors duration-500 group-hover:text-paper/55"
+                        className="label-mono text-ink/60 transition-colors duration-500 group-hover:text-paper/55"
                       >
                         {tech}
                       </li>
@@ -249,7 +249,7 @@ export default function Work() {
 
                   {/* Direct links, raised above the row-wide hit area so they
                       stay independently clickable. */}
-                  <span className="relative z-[2] ml-auto flex items-center gap-2">
+                  <span className="relative z-2 ml-auto flex items-center gap-2">
                     {project.repo && (
                       <a
                         href={project.repo}
@@ -278,13 +278,13 @@ export default function Work() {
                   </span>
                 </div>
 
-                {/* Touch devices get the plate inline rather than on the cursor. */}
-                {!fine && (
-                  <ProjectPlate
-                    project={project}
-                    className="mt-6 max-w-sm md:ml-[5.75rem]"
-                  />
-                )}
+                {/* Touch devices get the plate inline rather than on the cursor,
+                    and so does a mouse below lg, where the floating preview
+                    is hidden. */}
+                <ProjectPlate
+                  project={project}
+                  className={`mt-6 max-w-sm md:ml-23 ${fine ? "lg:hidden" : ""}`}
+                />
 
                 {/* One click target over the whole row, so the number, the
                     title, the summary, the arrow, the stack and the inline
@@ -301,7 +301,7 @@ export default function Work() {
                   onClick={() => open(project)}
                   onFocus={() => setActive(project.id)}
                   onBlur={() => setActive(null)}
-                  className="absolute inset-0 z-[1] cursor-pointer"
+                  className="absolute inset-0 z-1 cursor-pointer"
                 >
                   <span className="sr-only">
                     {project.name}: view project details
@@ -314,19 +314,19 @@ export default function Work() {
 
         {/* ---------------- more ---------------- */}
         <div className="mt-16">
-          <p className="label-mono mb-5 text-ink/45">More projects</p>
+          <p className="label-mono mb-5 text-ink/60">More projects</p>
           <ul className="border-t border-ash">
             {more.map((project) => (
               <li
                 key={project.id}
                 className="group relative flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-ash py-4 transition-colors duration-300 hover:bg-bone"
               >
-                <span className="label-mono w-8 text-ink/40">{project.index}</span>
+                <span className="label-mono w-8 text-ink/60">{project.index}</span>
                 <span className="font-display text-[1.15rem] font-semibold transition-colors duration-300 group-hover:text-blood">
                   {project.name}
                 </span>
-                <span className="label-mono text-ink/45">{project.kicker}</span>
-                <span className="label-mono ml-auto hidden text-ink/40 md:inline">
+                <span className="label-mono text-ink/60">{project.kicker}</span>
+                <span className="label-mono ml-auto hidden text-ink/60 md:inline">
                   {project.stack.slice(0, 3).join(" · ")}
                 </span>
                 {/* Same whole-row target as the featured rows. */}
@@ -358,7 +358,7 @@ export default function Work() {
             </span>
             <span className="absolute inset-0 -translate-x-full bg-blood transition-transform duration-500 ease-web group-hover:translate-x-0" />
           </a>
-          <p className="label-mono text-ink/40">github.com/Divyansh3105</p>
+          <p className="label-mono text-ink/60">github.com/Divyansh3105</p>
         </div>
       </div>
 
@@ -367,7 +367,7 @@ export default function Work() {
         <div
           ref={preview}
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 z-30 hidden w-[22rem] opacity-0 lg:block"
+          className="pointer-events-none absolute left-0 top-0 z-30 hidden w-88 opacity-0 lg:block"
         >
           <ProjectPlate project={current} active />
         </div>

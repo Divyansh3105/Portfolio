@@ -1,12 +1,21 @@
 import { useEffect, useRef } from "react";
 import { gsap, hasFinePointer, prefersReducedMotion } from "../lib/gsap";
-import { profile } from "../data/site";
+import { builtYear, profile } from "../data/site";
 import portrait from "../assets/portrait.webp";
+import portrait320 from "../assets/portrait-320.webp";
+import portrait480 from "../assets/portrait-480.webp";
 import { Spider, WebCorner, WebDrape, WebOrb } from "./WebDecor";
 import WebMesh from "./WebMesh";
 import { sound } from "../lib/sound";
 import { ready } from "../lib/loader";
 import { FileIcon } from "./Icons";
+
+/* The plate is 136px wide on phones and 240px at most, so the 768px original
+   only earns its bytes on a 3x screen. Both stacked copies share these, so
+   the browser fetches one file for the pair. */
+const portraitSrcSet = `${portrait320} 320w, ${portrait480} 480w, ${portrait} 768w`;
+const portraitSizes =
+  "(min-width: 1280px) 240px, (min-width: 1024px) 208px, (min-width: 640px) 176px, 136px";
 
 /**
  * Full-bleed opening composition.
@@ -268,6 +277,8 @@ export default function Hero() {
             {/* Base print: drained of colour. */}
             <img
               src={portrait}
+              srcSet={portraitSrcSet}
+              sizes={portraitSizes}
               alt={`${profile.first} ${profile.last}`}
               width="768"
               height="962"
@@ -293,6 +304,8 @@ export default function Hero() {
             >
               <img
                 src={portrait}
+                srcSet={portraitSrcSet}
+                sizes={portraitSizes}
                 alt=""
                 width="768"
                 height="962"
@@ -309,9 +322,9 @@ export default function Hero() {
             </div>
           </div>
 
-          <p className="label-mono mt-3 flex items-center justify-between text-ink/55">
+          <p className="label-mono mt-3 flex items-center justify-between text-ink/60">
             <span>{profile.first}</span>
-            <span className="text-blood">2026</span>
+            <span className="text-blood">{builtYear}</span>
           </p>
         </div>
       </div>
@@ -337,7 +350,7 @@ export default function Hero() {
             </span>
           </p>
 
-          <p className="label-mono flex items-center gap-3 text-ink/55">
+          <p className="label-mono flex items-center gap-3 text-ink/60">
             <Spider size={14} withDragline className="text-blood/70" />
             <span>{profile.location}</span>
           </p>
@@ -367,10 +380,10 @@ export default function Hero() {
         <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <p className="hero-sub hero-anim invisible max-w-md text-[0.95rem] leading-relaxed text-graphite sm:text-base">
             <span className="font-semibold text-ink">{profile.role}</span>{" "}
-            <span className="text-ink/45">({profile.stack}).</span>{" "}
+            <span className="text-ink/60">({profile.stack}).</span>{" "}
             {profile.tagline}
           </p>
-          <p className="hero-sub hero-anim label-mono invisible text-ink/45">
+          <p className="hero-sub hero-anim label-mono invisible text-ink/60">
             B.Tech CSE 2027 &middot; Graphic Era Hill University
           </p>
         </div>
@@ -440,7 +453,7 @@ export default function Hero() {
 
       {/* ---------------- scroll cue ---------------- */}
       <div className="hero-meta hero-anim invisible pointer-events-none absolute bottom-10 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex">
-        <span className="label-mono text-ink/40">Scroll</span>
+        <span className="label-mono text-ink/60">Scroll</span>
         <span className="relative block h-14 w-px bg-ink/20">
           <span className="hero-scroll-dot absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 rounded-full bg-blood" />
         </span>

@@ -120,7 +120,7 @@ export default function Proof() {
         <p className="proof-eyebrow label-mono mb-7 flex flex-wrap items-center gap-3 text-blood-soft">
           <span>Specimen</span>
           <span className="h-px w-10 bg-blood-soft/35" />
-          <span className="text-paper/45">gravlang/core/parser.py</span>
+          <span className="text-paper/65">gravlang/core/parser.py</span>
         </p>
 
         <h2
@@ -174,8 +174,8 @@ export default function Proof() {
 
           <div className="proof-slab min-w-0">
             <div className="flex items-center justify-between border border-paper/15 border-b-0 px-4 py-2.5">
-              <span className="label-mono text-paper/40">Python</span>
-              <span className="label-mono text-paper/40">
+              <span className="label-mono text-paper/65">Python</span>
+              <span className="label-mono text-paper/65">
                 Recursive descent
               </span>
             </div>

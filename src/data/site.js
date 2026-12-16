@@ -33,7 +33,8 @@ export const profile = {
   last: "Garg",
   role: "Full-Stack Developer",
   stack: "React · Node · MongoDB",
-  tagline: "I ship production code.",
+  tagline:
+    "I wrote a programming language from scratch and shipped a desktop app to the Microsoft Store.",
   location: "Meerut, India · Remote or relocation",
   status: "Open to SWE internships & entry-level roles",
   email: "divyanshgarg3105@gmail.com",
@@ -47,6 +48,12 @@ export const profile = {
   // number that is quietly wrong most of the time. See scripts/build-facts.js.
   repoCount: __REPO_COUNT__,
 };
+
+/* The year the site was built, in UTC. The © lines and the hero caption read
+   this instead of `new Date()` at render time, which put the visitor's
+   current year into the client render and the build's into the prerendered
+   HTML: every page hydrated with a text mismatch from each 1 January. */
+export const builtYear = new Date(__BUILT_AT__).getUTCFullYear();
 
 export const about = {
   heading: ["Interface to", "infrastructure,", "end to end."],
@@ -188,13 +195,13 @@ export const projects = [
     image: kesavImg,
     thumb: kesavThumb,
     summary:
-      "A custom Shopify storefront for a luxury diamond-jewelry brand, delivered end to end across a three-month engagement: theme architecture, catalog, checkout and QA.",
+      "A custom Shopify storefront for a luxury diamond-jewelry brand, shipped to live customers in 12 weeks as the sole developer. Restructured 40+ product and collection pages, cutting landing page to product from 4 taps to 2.",
     detail:
       "Designed and built a responsive custom Shopify storefront for Kesav Diamond. The work covered theme architecture, product and collection structure, brand-aligned UI, payment gateway wiring, and shipping and tax rules. I worked directly with the client from requirements discovery through to go-live.",
     highlights: [
-      "Custom theme architecture and catalog aligned to a luxury brand direction",
-      "Payment gateway, shipping and tax rules wired into a streamlined checkout",
-      "Delivered solo across three months, from discovery through to go-live",
+      "Restructured 40+ product and collection pages: landing page to product detail went from 4 taps to 2",
+      "Payment gateway, shipping and tax rules wired into checkout; responsive across 4 breakpoints, QA'd on 8 device classes",
+      "Shipped to live customers in 12 weeks as sole developer, from discovery through to go-live",
     ],
     stack: ["Shopify Liquid", "JavaScript", "CSS", "Payments", "UI/UX"],
     href: "https://kesavdiamond.com/",
@@ -366,15 +373,36 @@ export const experience = [
     current: true,
   },
   {
-    org: "Kesav Diamond",
-    role: "Full Stack Engineer",
-    period: "Mar 2026 – May 2026",
+    org: "Prodigy InfoTech",
+    role: "Web Development Intern",
+    period: "Jul 2026 – Aug 2026",
     place: "Dehradun",
-    body: "Shipped a production Shopify storefront for a luxury diamond-jewelry brand: responsive UI/UX aligned to the brand's premium direction, restructured product and collection pages, and cross-device QA.",
+    body: "A 45-day internship built around fixed deadlines: five web applications, each scoped, built and deployed on time, completed with outstanding remarks.",
     achievements: [
-      "Designed and built a responsive custom storefront matching a luxury brand direction",
-      "Configured payment gateway, shipping and tax rules for a streamlined checkout",
-      "Worked directly with the client from discovery through to live deployment",
+      "Shipped 5 web applications in 45 days, each deployed to a fixed deadline",
+      "Built SkyPulse, a weather dashboard on the OpenWeatherMap REST API with 8 live metrics, a 5-day forecast and geolocation search",
+      "Wrote a minimax AI opponent for NexTTT with 3 difficulty tiers, keeping API keys browser-scoped and out of the repo",
+    ],
+    tags: ["Internship", "JavaScript", "REST APIs"],
+  },
+  {
+    org: "Corizo Edutech",
+    role: "Web Development Intern",
+    period: "Jun 2026 – Jul 2026",
+    place: "Remote",
+    body: "A one-month, project-driven internship delivering assigned HTML, CSS and JavaScript builds to deadline.",
+    tags: ["Internship", "HTML", "CSS", "JavaScript"],
+  },
+  {
+    org: "Kesav Diamond",
+    role: "Full Stack Developer (Shopify E-commerce), Freelance",
+    period: "Mar 2026 – May 2026",
+    place: "Dehradun / Remote",
+    body: "Shipped a production Shopify storefront for a luxury diamond-jewelry brand to live customers in 12 weeks as the sole developer, with a custom theme in Liquid, JavaScript and CSS.",
+    achievements: [
+      "Restructured 40+ product and collection pages, cutting the path from landing page to product detail from 4 taps to 2",
+      "Configured payment gateway, shipping and tax for checkout",
+      "Responsive UI across 4 breakpoints, QA'd on 8 device classes",
     ],
     tags: ["Shopify", "Responsive", "UI/UX", "eCommerce"],
   },
@@ -409,8 +437,8 @@ export const certifications = [
 ];
 
 export const nav = [
-  { label: "About", href: "#about", id: "about" },
   { label: "Work", href: "#work", id: "work" },
+  { label: "About", href: "#about", id: "about" },
   { label: "Path", href: "#path", id: "path" },
   { label: "Skills", href: "#skills", id: "skills" },
   { label: "Contact", href: "#contact", id: "contact" },

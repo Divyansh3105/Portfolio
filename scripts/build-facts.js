@@ -86,7 +86,7 @@ export async function repoCount() {
  * so the URL has to change when the image does. Deriving the key from the
  * bytes means it changes exactly when the image changes, and never otherwise.
  */
-export async function ogCacheKey() {
-  const bytes = await readFile(resolve(ROOT, "public/og.png"));
+export async function ogCacheKey(file = "og.png") {
+  const bytes = await readFile(resolve(ROOT, "public", file));
   return createHash("sha256").update(bytes).digest("hex").slice(0, 8);
 }

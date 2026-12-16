@@ -131,8 +131,8 @@ export default function ProjectModal({ project, onClose }) {
             <span className="label-mono bg-blood px-2.5 py-1 text-paper">
               {project.category}
             </span>
-            <span className="label-mono text-ink/45">{project.index}</span>
-            <span className="label-mono text-ink/45">{project.year}</span>
+            <span className="label-mono text-ink/60">{project.index}</span>
+            <span className="label-mono text-ink/60">{project.year}</span>
           </div>
 
           <button
@@ -186,7 +186,7 @@ export default function ProjectModal({ project, onClose }) {
 
           {project.highlights?.length > 0 && (
             <div className="border-t border-ash pt-8">
-              <p className="label-mono mb-5 text-ink/45">What it took</p>
+              <p className="label-mono mb-5 text-ink/60">What it took</p>
               <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {project.highlights.map((point) => (
                   <li
@@ -204,7 +204,7 @@ export default function ProjectModal({ project, onClose }) {
           )}
 
           <div className="border-t border-ash pt-8">
-            <p className="label-mono mb-4 text-ink/45">Stack</p>
+            <p className="label-mono mb-4 text-ink/60">Stack</p>
             <ul className="flex flex-wrap gap-2">
               {project.stack.map((tech) => (
                 <li
@@ -265,7 +265,7 @@ export default function ProjectModal({ project, onClose }) {
             )}
 
             {project.note && (
-              <p className="basis-full font-mono text-[0.72rem] leading-relaxed text-ink/50">
+              <p className="basis-full font-mono text-[0.72rem] leading-relaxed text-ink/60">
                 {project.note}
               </p>
             )}

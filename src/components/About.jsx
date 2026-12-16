@@ -246,6 +246,8 @@ export default function About() {
                 <img
                   src={portrait}
                   alt="Divyansh Garg"
+                  width="736"
+                  height="736"
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover grayscale contrast-110 transition-all duration-700 ease-web group-hover:scale-[1.04] group-hover:grayscale-0"
@@ -270,7 +272,7 @@ export default function About() {
                 />
               </svg>
 
-              <span className="label-mono absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap bg-bone px-3 text-ink/50">
+              <span className="label-mono absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap bg-bone px-3 text-ink/60">
                 Meerut &middot; India
               </span>
             </div>
@@ -283,7 +285,7 @@ export default function About() {
             <Spider size={16} withDragline />
             <span>About</span>
             <span className="h-px w-14 bg-blood/35" />
-            <span className="text-ink/45">01</span>
+            <span className="text-ink/60">02</span>
           </p>
 
           <h2 className="display-tight text-[clamp(1.9rem,4.6vw,4.4rem)] italic">
@@ -310,7 +312,7 @@ export default function About() {
           <dl className="mt-11 flex flex-wrap gap-x-12 gap-y-6 border-y border-ash py-7">
             {about.stats.map((s) => (
               <div key={s.label} className="about-stat">
-                <dt className="label-mono mb-1.5 text-ink/45">{s.label}</dt>
+                <dt className="label-mono mb-1.5 text-ink/60">{s.label}</dt>
                 <dd className="display-tight text-[2.1rem] leading-none">
                   {s.value}
                 </dd>

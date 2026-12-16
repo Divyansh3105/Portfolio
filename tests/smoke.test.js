@@ -104,7 +104,10 @@ describe("hydration", () => {
       const { page, context, problems } = await openPage();
       try {
         await page.goto(`${origin}${route}`, { waitUntil: "load" });
-        await page.waitForTimeout(1500); // let effects and GSAP settle
+        // The home h1 stays visibility:hidden until the loader lifts (at least
+        // 1.1s) and the entrance runs, so a fixed wait raced it and innerText
+        // came back empty. Wait for the thing being asserted instead.
+        await page.locator("h1").waitFor({ state: "visible", timeout: 8000 });
 
         assert.deepEqual(problems, [], `errors on ${route}`);
         assert.ok(

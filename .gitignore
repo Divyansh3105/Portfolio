@@ -23,7 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 
-# Local env (EmailJS credentials)
+# Local env files
 .env
 .env.local
 

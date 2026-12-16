@@ -39,6 +39,10 @@
 
   <!-- Fonts are bundled and served from this origin; see src/index.css. -->
 
+  <!-- The hero starts hidden for its GSAP entrance. Without JavaScript that
+       entrance never runs, so show it as it is. -->
+  <noscript><style>.hero-anim { visibility: visible !important; }</style></noscript>
+
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",

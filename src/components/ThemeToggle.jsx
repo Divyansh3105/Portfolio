@@ -15,7 +15,7 @@ const isDark = () => document.documentElement.dataset.theme === "dark";
 
 /**
  * Light is the default and the designed look; dark is opt-in and remembered.
- * public/theme.js applies the stored choice before first paint, so this only
+ * public/boot.js applies the stored choice before first paint, so this only
  * has to follow the attribute (the server snapshot is always light, so the
  * prerendered markup matches the first client render) and flip it.
  */

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, prefersReducedMotion } from "../lib/gsap";
 import { sound } from "../lib/sound";
-import { profile } from "../data/site";
+import { builtYear, profile } from "../data/site";
 import {
   CheckIcon,
   CopyIcon,
@@ -156,7 +156,7 @@ export default function Contact() {
           <Spider size={16} withDragline className="contact-spider" />
           <span>Contact</span>
           <span className="h-px w-14 bg-blood-soft/35" />
-          <span className="text-paper/40">05</span>
+          <span className="text-paper/65">05</span>
         </p>
 
         <h2 className="display-tight text-[clamp(2.8rem,11vw,10rem)]">
@@ -176,7 +176,7 @@ export default function Contact() {
 
           <div>
             <div className="contact-mail">
-              <p className="label-mono mb-3 text-paper/40">Direct</p>
+              <p className="label-mono mb-3 text-paper/65">Direct</p>
               <div className="flex flex-wrap items-center gap-3 border-b border-paper/20 pb-4">
                 <a
                   href={`mailto:${profile.email}`}
@@ -211,7 +211,7 @@ export default function Contact() {
                 const external = link.href.startsWith("http");
                 return (
                   <li key={link.label} className="contact-link">
-                    <p className="label-mono mb-2 text-paper/40">
+                    <p className="label-mono mb-2 text-paper/65">
                       {link.label}
                     </p>
                     <a
@@ -238,13 +238,13 @@ export default function Contact() {
         </div>
 
         <div className="mt-20 flex flex-col gap-4 border-t border-paper/12 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="contact-foot label-mono text-paper/40">
-            &copy; {new Date().getFullYear()} {profile.first} {profile.last}
+          <p className="contact-foot label-mono text-paper/65">
+            &copy; {builtYear} {profile.first} {profile.last}
           </p>
-          <p className="contact-foot label-mono text-paper/40">
+          <p className="contact-foot label-mono text-paper/65">
             {profile.location}
           </p>
-          <p className="contact-foot label-mono text-paper/40">
+          <p className="contact-foot label-mono text-paper/65">
             Updated {UPDATED}
           </p>
           <a

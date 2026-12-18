@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://divyanshgarg3105.netlify.app/</loc>
+    <loc>https://divyanshgarg.dev/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://divyanshgarg3105.netlify.app/gravlang/</loc>
+    <loc>https://divyanshgarg.dev/gravlang/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://divyanshgarg3105.netlify.app/talkspace/</loc>
+    <loc>https://divyanshgarg.dev/talkspace/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://divyanshgarg3105.netlify.app/playdex/</loc>
+    <loc>https://divyanshgarg.dev/playdex/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>

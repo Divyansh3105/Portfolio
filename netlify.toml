@@ -5,6 +5,13 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Old links to the Netlify subdomain land on the custom domain, path intact. First, so it wins.
+[[redirects]]
+  from = "https://divyanshgarg3105.netlify.app/*"
+  to = "https://divyanshgarg.dev/:splat"
+  status = 301
+  force = true
+
 # Not a SPA, so no `/* -> /index.html 200` catch-all: it answered every unknown URL with a soft
 # 404. Netlify serves dist/404.html with a real 404 for anything unmatched.
 [[redirects]]

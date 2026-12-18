@@ -33,7 +33,7 @@ export const profile = {
   email: "divyanshgarg3105@gmail.com",
   github: "https://github.com/Divyansh3105",
   linkedin: "https://www.linkedin.com/in/divyanshgarg3105",
-  live: "https://divyanshgarg3105.netlify.app",
+  live: "https://divyanshgarg.dev",
   // BASE_URL is "/" - the site is served from the root on Netlify.
   resume: `${import.meta.env.BASE_URL}Divyansh_Garg_Resume.pdf`,
   // Counted by the build from the GitHub API. See scripts/build-facts.js.

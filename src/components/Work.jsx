@@ -4,7 +4,7 @@ import { sound } from "../lib/sound";
 import { profile, projects } from "../data/site";
 import ProjectModal from "./ProjectModal";
 import ProjectPlate from "./ProjectPlate";
-import { ArrowUpRight, ExternalLink, GithubIcon } from "./Icons";
+import { ArrowUpRight, ChevronRight, ExternalLink, GithubIcon } from "./Icons";
 import { Spider as SpiderMark, WebOrb as WebOrbMark } from "./WebDecor";
 
 /**
@@ -288,7 +288,7 @@ export default function Work() {
             {more.map((project) => (
               <li
                 key={project.id}
-                className="group relative flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-ash py-4 transition-colors duration-300 hover:bg-bone"
+                className="group relative flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-ash py-4 pr-8 transition-colors duration-300 hover:bg-bone"
               >
                 <span className="label-mono w-8 text-ink/60">{project.index}</span>
                 <span className="font-display text-[1.15rem] font-semibold transition-colors duration-300 group-hover:text-blood">
@@ -298,6 +298,10 @@ export default function Work() {
                 <span className="label-mono ml-auto hidden text-ink/60 md:inline">
                   {project.stack.slice(0, 3).join(" · ")}
                 </span>
+                <ChevronRight
+                  size={16}
+                  className="absolute right-0 top-1/2 -translate-y-1/2 text-ink/60 transition-colors duration-300 group-hover:text-blood"
+                />
                 <button
                   type="button"
                   onClick={() => open(project)}

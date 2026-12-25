@@ -223,7 +223,7 @@ export const projects = [
   {
     id: "cipher",
     index: "05",
-    name: "CIPHER",
+    name: "Cipher",
     kicker: "AI assistant",
     category: "AI",
     year: "2026",
@@ -233,7 +233,7 @@ export const projects = [
     summary:
       "A multi-persona AI assistant with three switchable personalities, text and voice interaction, long-term memory and document-grounded RAG over a FastAPI + Postgres backend.",
     detail:
-      "CIPHER is an assistant built around three switchable personas that share one memory layer. It handles both text and voice interaction, retains long-term context across sessions, and answers from uploaded documents through a retrieval pipeline running on FastAPI and Postgres.",
+      "Cipher is an assistant built around three switchable personas that share one memory layer. It handles both text and voice interaction, retains long-term context across sessions, and answers from uploaded documents through a retrieval pipeline running on FastAPI and Postgres.",
     highlights: [
       "Three switchable personas sharing a single long-term memory layer",
       "Document-grounded RAG over a FastAPI + Postgres backend",

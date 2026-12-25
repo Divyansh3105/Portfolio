@@ -352,8 +352,8 @@ export default function Hero() {
 
         <div className="hero-rule hero-anim invisible mt-6 h-px w-full origin-left bg-ink/20" />
 
-        <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <p className="hero-sub hero-anim invisible max-w-md text-[0.95rem] leading-relaxed text-graphite sm:text-base">
+        <div className="mt-5 flex flex-col gap-2">
+          <p className="hero-sub hero-anim invisible max-w-md lg:max-w-2xl text-[0.95rem] leading-relaxed text-graphite sm:text-base">
             <span className="font-semibold text-ink">{profile.role}</span>{" "}
             <span className="text-ink/60">({profile.stack}).</span>{" "}
             {profile.tagline}
@@ -363,7 +363,7 @@ export default function Hero() {
           </p>
         </div>
 
-        <div className="pointer-events-auto mt-9 flex flex-wrap items-center gap-3">
+        <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-3">
           {/* The lift lives on the inner span: GSAP owns `transform` on `.hero-cta` for its
               entrance, and a CSS hover transform on the same element fights it. */}
           <a
@@ -394,10 +394,13 @@ export default function Hero() {
             rel="noreferrer"
             onClick={() => sound.click()}
             onMouseEnter={() => sound.hover()}
-            className="hero-cta hero-anim label-mono invisible flex items-center gap-2 border-b border-ink/25 py-1.5 text-ink/70 transition-colors duration-300 hover:border-blood hover:text-blood"
+            className="hero-cta hero-anim group invisible relative overflow-hidden border border-ink/25 px-7 py-4 text-ink shadow-[0_0_0_0_rgba(10,10,10,0)] transition-shadow duration-300 ease-web hover:shadow-[0_14px_28px_-10px_rgba(10,10,10,0.3)]"
           >
-            <FileIcon size={14} />
-            <span>Résumé</span>
+            <span className="label-mono relative z-10 inline-block transition-[transform,color] duration-300 ease-web group-hover:-translate-y-1 group-hover:text-paper">
+              <FileIcon size={14} className="mr-2 inline-block align-[-0.2em]" />
+              Résumé
+            </span>
+            <span className="absolute inset-0 -translate-x-[101%] bg-ink transition-transform duration-500 ease-web group-hover:translate-x-0" />
           </a>
           <div className="hero-meta hero-anim invisible ml-auto hidden items-center gap-5 sm:flex">
             <a
@@ -420,7 +423,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="hero-meta hero-anim invisible pointer-events-none absolute bottom-10 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex">
+      <div className="hero-meta hero-anim invisible pointer-events-none absolute bottom-10 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 xl:flex">
         <span className="label-mono text-ink/60">Scroll</span>
         <span className="relative block h-14 w-px bg-ink/20">
           <span className="hero-scroll-dot absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 rounded-full bg-blood" />

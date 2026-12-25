@@ -321,7 +321,7 @@ export default function Hero() {
               <span className="status-ping absolute inline-flex h-full w-full rounded-full bg-blood/70" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-blood" />
             </span>
-            <span className="font-mono text-[0.74rem] font-medium uppercase leading-none tracking-[0.15em] sm:text-[0.8rem]">
+            <span className="font-mono text-[0.74rem] font-medium leading-none tracking-[0.15em] sm:text-[0.8rem]">
               {profile.status}
             </span>
           </p>
@@ -355,7 +355,6 @@ export default function Hero() {
         <div className="mt-5 flex flex-col gap-2">
           <p className="hero-sub hero-anim invisible max-w-md lg:max-w-2xl text-[0.95rem] leading-relaxed text-graphite sm:text-base">
             <span className="font-semibold text-ink">{profile.role}</span>{" "}
-            <span className="text-ink/60">({profile.stack}).</span>{" "}
             {profile.tagline}
           </p>
           <p className="hero-sub hero-anim label-mono invisible text-ink/60">

@@ -181,7 +181,7 @@ describe("availability", () => {
     // Hardcoded: site.js reads import.meta.env and a define, so it only resolves inside Vite. Change both together.
     assert.ok(
       wordsOf(html["dist/index.html"]).includes(
-        "Open to SWE internships & entry-level roles",
+        "Open to SWE Internships & Entry-Level Roles",
       ),
       "the availability line is missing from the rendered markup",
     );

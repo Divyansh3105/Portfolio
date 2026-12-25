@@ -171,6 +171,7 @@
    a near-white foreground on a dark base. Pin both ends in dark mode. */
 :root[data-theme="dark"] .nav-header {
   --color-paper: #fafaf8;
+  --color-ink: #0a0a0a;
 }
 :root[data-theme="dark"] .nav-scrim {
   background-color: #0a0a0a;

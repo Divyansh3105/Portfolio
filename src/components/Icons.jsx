@@ -41,6 +41,12 @@ export const ArrowUpRight = (props) => (
   </Icon>
 );
 
+export const ChevronRight = (props) => (
+  <Icon {...props}>
+    <path d="m9 6 6 6-6 6" />
+  </Icon>
+);
+
 export const ExternalLink = (props) => (
   <Icon {...props}>
     <path d="M15 3h6v6" />

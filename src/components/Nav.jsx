@@ -210,11 +210,9 @@ export default function Nav() {
               href="#contact"
               onClick={() => sound.click()}
               onMouseEnter={() => sound.hover()}
-              className="nav-item label-mono hidden text-paper lg:inline-block"
+              className="nav-item label-mono hidden rounded-full bg-paper px-5 py-3 text-ink lg:inline-block"
             >
-              <span className="border-b border-paper/40 pb-1 transition-colors duration-300 hover:border-paper">
-                Get in touch
-              </span>
+              Get in touch
             </a>
 
             <button

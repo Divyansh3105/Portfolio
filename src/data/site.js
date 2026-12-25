@@ -25,11 +25,10 @@ export const profile = {
   first: "Divyansh",
   last: "Garg",
   role: "Full-Stack Developer",
-  stack: "React · Node · MongoDB",
   tagline:
-    "I wrote a programming language from scratch and shipped a desktop app to the Microsoft Store.",
+    "building robust web and systems software. Built a custom programming language and published desktop apps to the Microsoft Store.",
   location: "Meerut, India · Remote or relocation",
-  status: "Open to SWE internships & entry-level roles",
+  status: "Open to SWE Internships & Entry-Level Roles",
   email: "divyanshgarg3105@gmail.com",
   github: "https://github.com/Divyansh3105",
   linkedin: "https://www.linkedin.com/in/divyanshgarg3105",

@@ -217,6 +217,11 @@ export default function Work() {
                     row's click overlay. The list animates instead. */}
                 <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 md:pl-23">
                   <ul className="work-meta-item flex flex-wrap gap-x-4 gap-y-2">
+                    {project.vibeCoded && (
+                      <li className="label-mono text-blood transition-colors duration-500 group-hover:text-blood-soft">
+                        Vibe coded
+                      </li>
+                    )}
                     {project.stack.map((tech) => (
                       <li
                         key={tech}
@@ -295,6 +300,9 @@ export default function Work() {
                   {project.name}
                 </span>
                 <span className="label-mono text-ink/60">{project.kicker}</span>
+                {project.vibeCoded && (
+                  <span className="label-mono text-blood">Vibe coded</span>
+                )}
                 <span className="label-mono ml-auto hidden text-ink/60 md:inline">
                   {project.stack.slice(0, 3).join(" · ")}
                 </span>

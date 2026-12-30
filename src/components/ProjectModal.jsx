@@ -122,6 +122,9 @@ export default function ProjectModal({ project, onClose }) {
             </span>
             <span className="label-mono text-ink/60">{project.index}</span>
             <span className="label-mono text-ink/60">{project.year}</span>
+            {project.vibeCoded && (
+              <span className="label-mono text-blood">Vibe coded</span>
+            )}
           </div>
 
           <button
